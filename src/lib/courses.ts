@@ -109,8 +109,12 @@ function fromBackend(row: BackendCourse): Course {
 
 /** Published courses — for public site pages. */
 export async function getCourses(): Promise<Course[]> {
-  const { courses } = await backendFetch<{ courses: BackendCourse[] }>("/courses?status=published&limit=50");
-  return courses.map(fromBackend);
+  try {
+    const { courses } = await backendFetch<{ courses: BackendCourse[] }>("/courses?status=published&limit=50");
+    return courses.map(fromBackend);
+  } catch {
+    return [];
+  }
 }
 
 export async function getCourseBySlug(slug: string): Promise<CourseDetail | undefined> {

@@ -1,4 +1,5 @@
 import { backendFetch } from "@/lib/server/backend-client";
+import fallbackPosts from "@/data/blog-posts.json";
 
 export interface BlogHighlight {
   number: string;
@@ -103,16 +104,25 @@ async function getBackendPostBySlug(slug: string): Promise<BackendPost | undefin
 
 /** Published posts only, newest first — for public site pages. */
 export async function getBlogPosts(): Promise<BlogPost[]> {
-  const { posts } = await backendFetch<{ posts: BackendPost[] }>(
-    "/posts?type=blog&status=published&limit=50"
-  );
-  return posts.map(fromBackend).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  try {
+    const { posts } = await backendFetch<{ posts: BackendPost[] }>(
+      "/posts?type=blog&status=published&limit=50"
+    );
+    return posts.map(fromBackend).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  } catch {
+    // Backend unavailable: serve bundled content instead of failing the page.
+    return (fallbackPosts as BlogPost[])
+      .filter((post) => post.status === "published")
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
   const row = await getBackendPostBySlug(slug);
-  if (!row || row.status !== "published") return undefined;
-  return fromBackend(row);
+  if (row && row.status === "published") return fromBackend(row);
+  return (fallbackPosts as BlogPost[]).find(
+    (post) => post.slug === slug && post.status === "published"
+  );
 }
 
 /** All case studies regardless of status — for the admin dashboard only. */

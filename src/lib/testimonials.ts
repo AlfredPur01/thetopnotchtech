@@ -1,4 +1,5 @@
 import { backendFetch } from "@/lib/server/backend-client";
+import fallbackTestimonials from "@/data/testimonials.json";
 
 export type TestimonialPlacement = "home" | "contact";
 
@@ -58,8 +59,12 @@ async function listBackendTestimonials(): Promise<BackendTestimonial[]> {
 }
 
 export async function getAllTestimonials(): Promise<Testimonial[]> {
-  const testimonials = await listBackendTestimonials();
-  return testimonials.map(fromBackend);
+  try {
+    const testimonials = await listBackendTestimonials();
+    return testimonials.map(fromBackend);
+  } catch {
+    return fallbackTestimonials as Testimonial[];
+  }
 }
 
 export async function getTestimonialsByPlacement(placement: TestimonialPlacement): Promise<Testimonial[]> {
@@ -68,9 +73,8 @@ export async function getTestimonialsByPlacement(placement: TestimonialPlacement
 }
 
 export async function getTestimonialById(id: string): Promise<Testimonial | undefined> {
-  const testimonials = await listBackendTestimonials();
-  const match = testimonials.find((t) => t.id === id);
-  return match ? fromBackend(match) : undefined;
+  const testimonials = await getAllTestimonials();
+  return testimonials.find((t) => t.id === id);
 }
 
 export async function createTestimonial(testimonial: Testimonial): Promise<Testimonial> {

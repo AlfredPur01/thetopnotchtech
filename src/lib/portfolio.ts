@@ -1,5 +1,6 @@
 import { backendFetch } from "@/lib/server/backend-client";
 import { PORTFOLIO_FILTERS, type PortfolioCategory } from "@/lib/portfolio-constants";
+import fallbackProjects from "@/data/portfolio.json";
 
 export { PORTFOLIO_FILTERS };
 export type { PortfolioCategory };
@@ -69,15 +70,22 @@ async function getBackendProjectBySlug(slug: string): Promise<BackendPortfolioPr
 
 /** Published projects only — for public site pages. */
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
-  const { projects } = await backendFetch<{ projects: BackendPortfolioProject[] }>(
-    "/portfolio?status=published&limit=50"
-  );
-  return projects.map(fromBackend);
+  try {
+    const { projects } = await backendFetch<{ projects: BackendPortfolioProject[] }>(
+      "/portfolio?status=published&limit=50"
+    );
+    return projects.map(fromBackend);
+  } catch {
+    return (fallbackProjects as PortfolioProject[]).filter((item) => item.status === "published");
+  }
 }
 
 export async function getPortfolioProjectBySlug(slug: string): Promise<PortfolioProject | undefined> {
   const row = await getBackendProjectBySlug(slug);
-  return row && row.status === "published" ? fromBackend(row) : undefined;
+  if (row && row.status === "published") return fromBackend(row);
+  return (fallbackProjects as PortfolioProject[]).find(
+    (item) => item.slug === slug && item.status === "published"
+  );
 }
 
 /** All projects regardless of status — for the admin dashboard only. */

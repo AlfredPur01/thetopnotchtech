@@ -31,6 +31,10 @@ function fromBackend(row: BackendTeamMember): TeamMember {
 
 /** Visible team members in display order — backend already filters/sorts. */
 export async function getTeamMembers(): Promise<TeamMember[]> {
-  const { members } = await backendFetch<{ members: BackendTeamMember[] }>("/team");
-  return members.map(fromBackend);
+  try {
+    const { members } = await backendFetch<{ members: BackendTeamMember[] }>("/team");
+    return members.map(fromBackend);
+  } catch {
+    return [];
+  }
 }

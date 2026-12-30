@@ -20,6 +20,7 @@ interface TestimonialsGridProps {
 }
 
 export function TestimonialsGrid({ id, heading, testimonials }: TestimonialsGridProps) {
+  if (testimonials.length === 0) return null;
   return (
     <section id={id} className="bg-brand-light py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

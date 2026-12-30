@@ -1,4 +1,5 @@
 import { backendFetch } from "@/lib/server/backend-client";
+import fallbackCaseStudies from "@/data/case-studies.json";
 
 export interface CaseStudyResult {
   value: string;
@@ -98,15 +99,22 @@ async function getBackendCaseStudyBySlug(slug: string): Promise<BackendCaseStudy
 
 /** Published case studies only — for public site pages. */
 export async function getCaseStudies(): Promise<CaseStudy[]> {
-  const { caseStudies } = await backendFetch<{ caseStudies: BackendCaseStudy[] }>(
-    "/case-studies?status=published&limit=50"
-  );
-  return caseStudies.map(fromBackend);
+  try {
+    const { caseStudies } = await backendFetch<{ caseStudies: BackendCaseStudy[] }>(
+      "/case-studies?status=published&limit=50"
+    );
+    return caseStudies.map(fromBackend);
+  } catch {
+    return (fallbackCaseStudies as CaseStudy[]).filter((item) => item.status === "published");
+  }
 }
 
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | undefined> {
   const row = await getBackendCaseStudyBySlug(slug);
-  return row && row.status === "published" ? fromBackend(row) : undefined;
+  if (row && row.status === "published") return fromBackend(row);
+  return (fallbackCaseStudies as CaseStudy[]).find(
+    (item) => item.slug === slug && item.status === "published"
+  );
 }
 
 /** All case studies regardless of status — for the admin dashboard only. */

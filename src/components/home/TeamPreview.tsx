@@ -13,6 +13,7 @@ interface TeamPreviewProps {
 }
 
 export function TeamPreview({ members }: TeamPreviewProps) {
+  if (members.length === 0) return null;
   return (
     <section id="team-preview" className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
