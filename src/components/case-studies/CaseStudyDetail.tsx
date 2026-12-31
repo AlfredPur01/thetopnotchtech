@@ -97,7 +97,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
             </motion.div>
           </motion.div>
 
-          <motion.blockquote
+          {caseStudy.testimonial.quote && (<motion.blockquote
             variants={fadeUp}
             className="mt-10 rounded-2xl bg-brand-light p-6 text-base italic text-brand-muted"
           >
@@ -105,7 +105,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
             <footer className="mt-3 font-medium not-italic text-brand-blue">
               — {caseStudy.testimonial.name}, {caseStudy.testimonial.role}
             </footer>
-          </motion.blockquote>
+          </motion.blockquote>)}
 
           <motion.div variants={fadeUp} className="mt-10">
             <Link

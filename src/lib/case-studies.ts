@@ -103,7 +103,7 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
     const { caseStudies } = await backendFetch<{ caseStudies: BackendCaseStudy[] }>(
       "/case-studies?status=published&limit=50"
     );
-    return caseStudies.map(fromBackend);
+    const remote=caseStudies.map(fromBackend); const slugs=new Set(remote.map(c=>c.slug)); return [...remote,...(fallbackCaseStudies as CaseStudy[]).filter(c=>c.status==="published"&&!slugs.has(c.slug))];
   } catch {
     return (fallbackCaseStudies as CaseStudy[]).filter((item) => item.status === "published");
   }

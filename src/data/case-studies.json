@@ -1,1 +1,422 @@
-[]
+[
+  {
+    "slug": "saas-onboarding-rebuild",
+    "industry": "SaaS",
+    "badge": "Illustrative capability study",
+    "title": "Rebuilding SaaS Onboarding Around One Activation Moment",
+    "description": "An anonymized product scenario showing how a B2B SaaS team can replace a long setup checklist with a guided first-value workflow, clearer empty states, and measurable activation events. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/saas-onboarding-rebuild.svg",
+    "status": "published",
+    "seoTitle": "Rebuilding SaaS Onboarding Around One Activation Moment | Topnotch Tech",
+    "seoDescription": "An anonymized product scenario showing how a B2B SaaS team can replace a long setup checklist with a guided first-value workflow, clearer empty states, and measurable activation events."
+  },
+  {
+    "slug": "ecommerce-checkout-trust",
+    "industry": "E-commerce",
+    "badge": "Illustrative capability study",
+    "title": "Making an Online Store Easier to Trust at Checkout",
+    "description": "An anonymized commerce scenario focused on delivery clarity, payment reassurance, mobile checkout friction, and post-purchase communication. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/ecommerce-checkout-trust.svg",
+    "status": "published",
+    "seoTitle": "Making an Online Store Easier to Trust at Checkout | Topnotch Tech",
+    "seoDescription": "An anonymized commerce scenario focused on delivery clarity, payment reassurance, mobile checkout friction, and post-purchase communication."
+  },
+  {
+    "slug": "healthcare-booking-flow",
+    "industry": "Healthcare",
+    "badge": "Illustrative capability study",
+    "title": "A Calmer Booking Flow for a Multi-Location Clinic",
+    "description": "An anonymized healthcare scenario covering service selection, practitioner availability, reminders, privacy-conscious forms, and accessible appointment management. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/healthcare-booking-flow.svg",
+    "status": "published",
+    "seoTitle": "A Calmer Booking Flow for a Multi-Location Clinic | Topnotch Tech",
+    "seoDescription": "An anonymized healthcare scenario covering service selection, practitioner availability, reminders, privacy-conscious forms, and accessible appointment management."
+  },
+  {
+    "slug": "fintech-dashboard-clarity",
+    "industry": "Fintech",
+    "badge": "Illustrative capability study",
+    "title": "Turning a Dense Finance Dashboard into a Daily Decision Tool",
+    "description": "An anonymized fintech scenario about hierarchy, transaction states, alerts, audit trails, and designing for confidence rather than decoration. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/fintech-dashboard-clarity.svg",
+    "status": "published",
+    "seoTitle": "Turning a Dense Finance Dashboard into a Daily Decision Tool | Topnotch Tech",
+    "seoDescription": "An anonymized fintech scenario about hierarchy, transaction states, alerts, audit trails, and designing for confidence rather than decoration."
+  },
+  {
+    "slug": "real-estate-lead-system",
+    "industry": "Real Estate",
+    "badge": "Illustrative capability study",
+    "title": "Connecting Property Listings to a Follow-Up System That Responds",
+    "description": "An anonymized real-estate scenario linking search, enquiry routing, viewing requests, CRM stages, and agent notifications. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/real-estate-lead-system.svg",
+    "status": "published",
+    "seoTitle": "Connecting Property Listings to a Follow-Up System That Responds | Topnotch Tech",
+    "seoDescription": "An anonymized real-estate scenario linking search, enquiry routing, viewing requests, CRM stages, and agent notifications."
+  },
+  {
+    "slug": "education-learning-platform",
+    "industry": "Education",
+    "badge": "Illustrative capability study",
+    "title": "Designing a Learning Platform Students Can Navigate Without Help",
+    "description": "An anonymized education scenario covering course structure, progress, tutor feedback, low-bandwidth access, and parent or manager reporting. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/education-learning-platform.svg",
+    "status": "published",
+    "seoTitle": "Designing a Learning Platform Students Can Navigate Without Help | Topnotch Tech",
+    "seoDescription": "An anonymized education scenario covering course structure, progress, tutor feedback, low-bandwidth access, and parent or manager reporting."
+  },
+  {
+    "slug": "logistics-operations-dashboard",
+    "industry": "Logistics",
+    "badge": "Illustrative capability study",
+    "title": "One Operations View for Deliveries, Exceptions, and Customer Updates",
+    "description": "An anonymized logistics scenario replacing scattered spreadsheets with role-based dashboards, exception queues, and customer notifications. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/logistics-operations-dashboard.svg",
+    "status": "published",
+    "seoTitle": "One Operations View for Deliveries, Exceptions, and Customer Updates | Topnotch Tech",
+    "seoDescription": "An anonymized logistics scenario replacing scattered spreadsheets with role-based dashboards, exception queues, and customer notifications."
+  },
+  {
+    "slug": "restaurant-ordering-system",
+    "industry": "Hospitality",
+    "badge": "Illustrative capability study",
+    "title": "Direct Ordering for a Restaurant Group Without Losing the Brand",
+    "description": "An anonymized hospitality scenario covering menus, location logic, pickup and delivery states, loyalty prompts, and kitchen-friendly order views. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/restaurant-ordering-system.svg",
+    "status": "published",
+    "seoTitle": "Direct Ordering for a Restaurant Group Without Losing the Brand | Topnotch Tech",
+    "seoDescription": "An anonymized hospitality scenario covering menus, location logic, pickup and delivery states, loyalty prompts, and kitchen-friendly order views."
+  },
+  {
+    "slug": "creator-content-engine",
+    "industry": "Media & Creators",
+    "badge": "Illustrative capability study",
+    "title": "Building a Repeatable Content Engine for a Creator-Led Brand",
+    "description": "An anonymized media scenario connecting research, scripts, production calendars, repurposing, approvals, and performance reviews. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/creator-content-engine.svg",
+    "status": "published",
+    "seoTitle": "Building a Repeatable Content Engine for a Creator-Led Brand | Topnotch Tech",
+    "seoDescription": "An anonymized media scenario connecting research, scripts, production calendars, repurposing, approvals, and performance reviews."
+  },
+  {
+    "slug": "professional-services-website",
+    "industry": "Professional Services",
+    "badge": "Illustrative capability study",
+    "title": "A Credible Website and Enquiry System for a Specialist Firm",
+    "description": "An anonymized professional-services scenario focused on expertise pages, proof structure, consultation booking, and qualified enquiries. This is an illustrative, anonymized capability study, not a named client claim; replace it with verified client proof when permission is available.",
+    "challenges": [
+      "Users had to work too hard to understand the next step",
+      "Important information was scattered across tools and manual follow-up",
+      "The experience needed to work for international customers on mobile and desktop",
+      "Trust, privacy, and ownership had to be clear before launch"
+    ],
+    "solutions": [
+      "Mapped the core journey and removed steps that did not help the user decide",
+      "Designed role-based screens, empty states, notifications, and admin controls",
+      "Built with reusable components, analytics events, and accessible interaction patterns",
+      "Documented handover, ownership, support, and iteration priorities"
+    ],
+    "results": [
+      {
+        "value": "1",
+        "label": "clear primary journey from entry to completion"
+      },
+      {
+        "value": "4",
+        "label": "core user states designed, including empty and error states"
+      },
+      {
+        "value": "100%",
+        "label": "illustrative scope documented for replacement with verified proof"
+      }
+    ],
+    "testimonial": {
+      "quote": "",
+      "name": "",
+      "role": ""
+    },
+    "image": "/images/case-studies/professional-services-website.svg",
+    "status": "published",
+    "seoTitle": "A Credible Website and Enquiry System for a Specialist Firm | Topnotch Tech",
+    "seoDescription": "An anonymized professional-services scenario focused on expertise pages, proof structure, consultation booking, and qualified enquiries."
+  }
+]
