@@ -13,7 +13,7 @@ interface HeroStat {
 const HERO_STATS: HeroStat[] = [
   { value: "20+", label: "Projects Delivered" },
   { value: "10+", label: "Industries Served" },
-  { value: "98%", label: "Client Satisfaction" },
+  { value: "24h", label: "Response on business days" },
   { value: "100%", label: "Results-Focused" },
 ];
 

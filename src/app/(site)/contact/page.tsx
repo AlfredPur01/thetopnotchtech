@@ -59,8 +59,8 @@ export default async function ContactPage() {
         subtext="Whether you're launching a startup, scaling your SME, or modernizing your operations, we're ready to help."
         primaryLabel="Start Your Project"
         primaryHref="#contact-form"
-        secondaryLabel="Book Free Consultation"
-        secondaryHref="https://wa.me/2348011234567"
+        secondaryLabel="See Packages & Pricing"
+        secondaryHref="/pricing"
         variant="blue"
       />
     </main>

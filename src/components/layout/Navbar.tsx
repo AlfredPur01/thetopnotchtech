@@ -19,7 +19,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/case-studies", label: "Case Studies" },
-  { href: "/careers", label: "Careers" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
@@ -86,7 +86,7 @@ export function Navbar() {
               href="/contact"
               className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
             >
-              Start Your Project
+              Book a Call
             </Link>
             <Link
               href="/e-learning"
@@ -142,7 +142,7 @@ export function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="rounded-md bg-brand-orange px-6 py-3 text-center font-medium text-white transition-colors duration-200 hover:bg-orange-600"
               >
-                Start Your Project
+                Book a Call
               </Link>
               <Link
                 href="/e-learning"

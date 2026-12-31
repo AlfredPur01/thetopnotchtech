@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Megaphone, Code2, Palette, type LucideIcon } from "lucide-react";
+import { Megaphone, Code2, Palette, Bot, type LucideIcon } from "lucide-react";
 import { fadeUp, staggerContainer } from "@/styles/animations";
 
 interface ServiceCard {
@@ -34,6 +34,13 @@ const SERVICE_CARDS: ServiceCard[] = [
       "Craft compelling brands that connect with your audience and build lasting loyalty.",
     href: "/services#branding-identity",
   },
+  {
+    icon: Bot,
+    title: "AI Automation",
+    description:
+      "Practical AI workflows for support, content, lead handling and operations — audited first, built to save real hours.",
+    href: "/pricing#ai-automation",
+  },
 ];
 
 export function ServicesOverview() {
@@ -51,7 +58,7 @@ export function ServicesOverview() {
             Our Services
           </p>
           <h2 className="mt-4 font-display text-3xl font-semibold text-brand-blue sm:text-4xl">
-            Solutions Designed for Your Growth
+            Everything a growing brand needs. Nothing it doesn’t.
           </h2>
         </motion.div>
 
@@ -60,7 +67,7 @@ export function ServicesOverview() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4"
         >
           {SERVICE_CARDS.map(({ icon: Icon, title, description, href }) => (
             <motion.div

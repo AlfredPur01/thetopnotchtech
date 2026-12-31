@@ -21,15 +21,15 @@ const CONTACT_CHANNELS: ContactChannel[] = [
   },
   {
     icon: Phone,
-    title: "Call Us",
-    value: "+234 801 123 4567",
-    href: "tel:+2348011234567",
+    title: "Response Time",
+    value: "Within 24 hours on business days",
+    href: "/contact#contact-form",
   },
   {
     icon: MessageCircle,
-    title: "WhatsApp Us",
-    value: "Start a conversation",
-    href: "https://wa.me/2348011234567",
+    title: "Working Hours",
+    value: "WAT — full UK/EU overlap, US-East mornings",
+    href: "/pricing",
   },
   {
     icon: Calendar,

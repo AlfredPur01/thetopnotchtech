@@ -13,10 +13,10 @@ interface HeroStat {
 }
 
 const HERO_STATS: HeroStat[] = [
-  { value: "150+", label: "Projects Delivered" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "10+", label: "Industries Served" },
-  { value: "5+", label: "Years of Experience" },
+  { value: "Weekly", label: "Live demos, not status theatre" },
+  { value: "Fixed", label: "Scope & price before we start" },
+  { value: "WAT", label: "Full UK/EU overlap, US-East mornings" },
+  { value: "24h", label: "Reply to every serious enquiry" },
 ];
 
 export function HeroSection() {
@@ -32,21 +32,21 @@ export function HeroSection() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            Digital Solutions That Drive Growth
+            Brand · Product · Growth — one senior team
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-blue sm:text-5xl lg:text-6xl"
           >
-            Build, Launch, and Scale With{" "}
-            <span className="text-brand-orange">Confidence</span>
+            Your brand, product and growth team,{" "}
+            <span className="text-brand-orange">without agency overhead</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">
-            We help startups and SMEs grow faster through strategic marketing, powerful
-            software solutions, and unforgettable branding that sets you apart in today&apos;s
-            digital marketplace.
+            For founders and SMEs in the US, UK, Canada, Australia and the Netherlands — and
+            ambitious brands across Africa. Fixed-scope sprints, weekly live demos, and
+            overlapping working hours from Nigeria (WAT), at a fraction of local agency cost.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
@@ -54,13 +54,13 @@ export function HeroSection() {
               href="/contact"
               className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
             >
-              Start Your Project Today
+              Book a free intro call
             </Link>
             <Link
-              href="/services"
+              href="/pricing"
               className="rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"
             >
-              Explore Our Services
+              See packages & pricing
             </Link>
           </motion.div>
 
@@ -101,7 +101,7 @@ export function HeroSection() {
               <Target size={18} />
             </span>
             <div>
-              <p className="font-display text-sm font-semibold">Your Growth Is Our Mission</p>
+              <p className="font-display text-sm font-semibold">NDA on request · You own the IP & source code</p>
             </div>
           </div>
         </motion.div>

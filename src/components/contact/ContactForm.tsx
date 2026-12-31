@@ -27,7 +27,7 @@ const SERVICE_OPTIONS = [
   "Consulting",
 ];
 
-const BUDGET_OPTIONS = ["Under ₦500,000", "₦500,000 - ₦2,000,000", "₦2,000,000 - ₦5,000,000", "₦5,000,000+"];
+const BUDGET_OPTIONS = ["Under $2,500", "$2,500 - $5,000", "$5,000 - $10,000", "$10,000 - $20,000", "$20,000+", "Nigeria/Africa — local scope"];
 
 const TIMELINE_OPTIONS = ["ASAP", "1-3 months", "3-6 months", "Flexible"];
 
@@ -136,7 +136,7 @@ export function ContactForm() {
             <input
               id="phoneNumber"
               type="tel"
-              placeholder="801 123 4567"
+              placeholder="Your phone / WhatsApp (with country code)"
               {...register("phoneNumber", {
                 required: "Phone number is required",
                 minLength: { value: 7, message: "Enter a valid phone number" },

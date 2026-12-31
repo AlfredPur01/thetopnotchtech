@@ -28,7 +28,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     content: [
       "Course fees on our E-Learning platform must be paid in full before access is granted, unless an instalment plan has been explicitly offered for a specific course.",
       [
-        "All prices are listed in Nigerian Naira (₦) unless otherwise stated.",
+        "International packages are listed in US Dollars (USD) unless otherwise stated; African engagements may be quoted in local currency.",
         "Access to a course is granted for the duration specified on the course page.",
         "Refunds are only available within 7 days of purchase and only if less than 20% of the course has been completed.",
       ],
@@ -57,7 +57,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     heading: "Contact Us",
     content: [
       "If you have any questions about these Terms of Service, please reach out to us:",
-      ["Email: info@topnotchtech.com", "Phone: +234 801 123 4567", "Address: Osogbo, Osun State, Nigeria"],
+      ["Email: info@topnotchtech.com", "Address: Osogbo, Osun State, Nigeria"],
     ],
   },
 ];

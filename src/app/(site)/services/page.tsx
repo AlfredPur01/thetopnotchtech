@@ -27,9 +27,9 @@ export default function ServicesPage() {
           "Optimization & Reporting",
         ]}
         stats={[
-          { value: "3x", label: "More Traffic" },
-          { value: "200%", label: "Lead Growth" },
-          { value: "58%", label: "Conversion Rate" },
+          { value: "Measured", label: "Reporting tied to leads & sales" },
+          { value: "Tested", label: "Creative & landing-page experiments" },
+          { value: "Owned", label: "Your accounts, data & audiences" },
         ]}
         image="/images/services/digital-marketing-acceleration.jpg"
         imageLabel="Data Driving Market"

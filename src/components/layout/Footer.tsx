@@ -23,6 +23,8 @@ const FOOTER_COLUMNS: FooterLinkColumn[] = [
       { label: "Digital Marketing", href: "/services#digital-marketing" },
       { label: "Software Development", href: "/services#software-development" },
       { label: "Branding & Identity", href: "/services#branding-identity" },
+      { label: "AI Automation", href: "/pricing#ai-automation" },
+      { label: "Pricing & Packages", href: "/pricing" },
       { label: "E-Learning", href: "/e-learning" },
     ],
   },
@@ -58,8 +60,7 @@ export function Footer() {
               className="h-9 w-auto"
             />
             <p className="mt-4 max-w-sm text-sm text-gray-300">
-              Empowering startups and SMEs with the digital tools, strategies, and
-              systems they need to grow, scale, and stand out.
+              Senior brand, product and growth team for founders in the US, UK, Canada, Australia, the Netherlands and across Africa. Based in Nigeria (WAT) — full UK/EU overlap.
             </p>
             <div className="mt-6 flex items-center gap-4">
               {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
@@ -96,9 +97,9 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-brand-orange">Contact</h3>
             <ul className="mt-4 space-y-3 text-sm text-gray-300">
-              <li>info@topnotchtech.com</li>
-              <li>+234 801 123 4567</li>
-              <li>Lagos, Nigeria</li>
+              <li><a href="mailto:info@topnotchtech.com" className="hover:text-white">info@topnotchtech.com</a></li>
+              <li>Nigeria (WAT, UTC+1)</li>
+              <li>Serving US · UK · CA · AU · NL · Africa</li>
             </ul>
           </div>
         </div>

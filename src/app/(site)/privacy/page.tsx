@@ -72,7 +72,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     heading: "Contact Us",
     content: [
       "If you have questions about this Privacy Policy or how we handle your information, please reach out to us:",
-      ["Email: info@topnotchtech.com", "Phone: +234 801 123 4567", "Address: Osogbo, Osun State, Nigeria"],
+      ["Email: info@topnotchtech.com", "Address: Osogbo, Osun State, Nigeria"],
     ],
   },
 ];

@@ -4,6 +4,8 @@ import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { WhyUs } from "@/components/home/WhyUs";
 import { OurProcess } from "@/components/home/OurProcess";
 import { Industries } from "@/components/home/Industries";
+import { PackagesPreview } from "@/components/home/PackagesPreview";
+import { InternationalProof } from "@/components/home/InternationalProof";
 import { StatsBanner } from "@/components/home/StatsBanner";
 import { CaseStudiesPreview } from "@/components/home/CaseStudiesPreview";
 import { TeamPreview } from "@/components/home/TeamPreview";
@@ -20,7 +22,7 @@ const HOME_FAQ_ITEMS: FAQItem[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "Pricing depends on scope — a brochure site starts lower than a custom platform with integrations. After a discovery call, we send a fixed-price proposal so there are no surprises.",
+      "In the open: Brand Sprints $2,500–$5,000, websites $3,500–$9,000, MVP sprints $7,500–$20,000, growth from $1,500/month. See /pricing — then a free intro call gets you a fixed-scope proposal.",
   },
   {
     question: "How long does it take to complete a project?",
@@ -38,9 +40,9 @@ const HOME_FAQ_ITEMS: FAQItem[] = [
       "Absolutely. We audit your current site, identify what's holding back conversions and performance, and rebuild it with a modern, scalable foundation.",
   },
   {
-    question: "Do you work with startups?",
+    question: "Do you work with clients in the US, UK, Canada, Australia and the Netherlands?",
     answer:
-      "Yes, startups and SMEs are who we build for. We offer tailored packages that match early-stage budgets without compromising on quality.",
+      "Yes — that is who these packages are built for. We work from Nigeria (WAT): full UK/EU overlap, US-East mornings, async updates for Canada and Australia. NDA on request, milestone payments, and you own the IP and source code.",
   },
 ];
 
@@ -59,6 +61,8 @@ export default async function HomePage() {
       <HeroSection />
       <TrustedBy />
       <ServicesOverview />
+      <InternationalProof />
+      <PackagesPreview />
       <WhyUs />
       <OurProcess />
       <Industries />
@@ -69,12 +73,12 @@ export default async function HomePage() {
       <LatestInsights posts={blogPosts} />
       <FAQAccordion id="faq" heading="Frequently Asked Questions" items={HOME_FAQ_ITEMS} />
       <CTABanner
-        heading="Ready To Grow Your Business?"
-        subtext="Whether you need marketing, software development, or branding, we'll help you build, launch, and scale with confidence."
-        primaryLabel="Book Free Consultation"
+        heading="Your next client is checking you out right now"
+        subtext="Make sure what they find convinces them. Book a free intro call — we reply within 24 hours on business days with a fixed-scope proposal."
+        primaryLabel="Book a free intro call"
         primaryHref="/contact"
-        secondaryLabel="View Our Work"
-        secondaryHref="/case-studies"
+        secondaryLabel="See packages & pricing"
+        secondaryHref="/pricing"
         variant="orange"
       />
     </main>
