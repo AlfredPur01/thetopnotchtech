@@ -13,7 +13,7 @@ const FOOTER_COLUMNS: FooterLinkColumn[] = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Our Team", href: "/about#team" },
-      { label: "Careers", href: "/contact" },
+      { label: "Careers", href: "/careers" },
       { label: "Blog", href: "/blog" },
     ],
   },
@@ -32,7 +32,7 @@ const FOOTER_COLUMNS: FooterLinkColumn[] = [
     heading: "Resources",
     links: [
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Guides & Insights", href: "/blog" },
+      { label: "Insights", href: "/insights" },
       { label: "Free Tools", href: "/blog" },
       { label: "FAQ", href: "/contact#faq" },
     ],
