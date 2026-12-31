@@ -108,7 +108,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
     const { posts } = await backendFetch<{ posts: BackendPost[] }>(
       "/posts?type=blog&status=published&limit=50"
     );
-    return posts.map(fromBackend).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const remote=posts.map(fromBackend); const slugs=new Set(remote.map(p=>p.slug)); return [...remote,...(fallbackPosts as BlogPost[]).filter(p=>p.status==="published"&&!slugs.has(p.slug))].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   } catch {
     // Backend unavailable: serve bundled content instead of failing the page.
     return (fallbackPosts as BlogPost[])

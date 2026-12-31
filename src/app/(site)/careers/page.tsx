@@ -2,6 +2,7 @@ import { CareersHero } from "@/components/careers/CareersHero";
 import { WhyWorkWithUs } from "@/components/careers/WhyWorkWithUs";
 import { OpenRoles } from "@/components/careers/OpenRoles";
 import { CultureSection } from "@/components/careers/CultureSection";
+import { TalentPoolForm } from "@/components/careers/TalentPoolForm";
 import { CTABanner } from "@/components/ui/CTABanner";
 
 export default function CareersPage() {
@@ -10,6 +11,7 @@ export default function CareersPage() {
       <CareersHero />
       <WhyWorkWithUs />
       <OpenRoles />
+      <TalentPoolForm />
       <CultureSection />
       <CTABanner
         heading="Don't see your role?"
