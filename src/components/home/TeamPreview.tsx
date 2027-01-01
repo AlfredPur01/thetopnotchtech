@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Linkedin, UserRound } from "lucide-react";
+import { Github, Globe, Instagram, Linkedin } from "lucide-react";
 import { BLUR_DATA_URL } from "@/lib/utils";
 import { fadeUp, staggerContainer } from "@/styles/animations";
-import type { TeamMember } from "@/lib/team";
+import { teamInitials, type TeamMember } from "@/lib/team";
 
 interface TeamPreviewProps {
   members: TeamMember[];
@@ -24,7 +24,7 @@ export function TeamPreview({ members }: TeamPreviewProps) {
           variants={fadeUp}
           className="text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl"
         >
-          Meet the Experts Behind the Work
+          The Team Behind Topnotch Tech
         </motion.h2>
 
         <motion.div
@@ -47,23 +47,20 @@ export function TeamPreview({ members }: TeamPreviewProps) {
                   className="mx-auto h-28 w-28 rounded-full object-cover"
                 />
               ) : (
-                <span className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-gray-100 text-brand-muted">
-                  <UserRound size={36} />
+                <span aria-hidden="true" className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-brand-blue font-display text-3xl font-semibold text-white">
+                  {teamInitials(member.name)}
                 </span>
               )}
               <h3 className="mt-4 font-display text-base font-semibold text-brand-blue">
                 {member.name}
               </h3>
               <p className="text-sm text-brand-muted">{member.role}</p>
-              {member.linkedin && (
-                <Link
-                  href={member.linkedin}
-                  aria-label={`${member.name} on LinkedIn`}
-                  className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"
-                >
-                  <Linkedin size={16} />
-                </Link>
-              )}
+              <div className="mt-3 flex items-center justify-center gap-2">
+                {member.linkedin && (<Link href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"><Linkedin size={16} /></Link>)}
+                {member.instagram && (<Link href={member.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on Instagram`} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"><Instagram size={16} /></Link>)}
+                {member.github && (<Link href={member.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on GitHub`} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"><Github size={16} /></Link>)}
+                {member.portfolio && (<Link href={member.portfolio} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} portfolio`} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"><Globe size={16} /></Link>)}
+              </div>
             </motion.div>
           ))}
         </motion.div>

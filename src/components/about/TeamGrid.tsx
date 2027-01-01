@@ -3,16 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Linkedin, Twitter, UserRound } from "lucide-react";
+import { Github, Globe, Instagram, Linkedin, Twitter } from "lucide-react";
 import { BLUR_DATA_URL } from "@/lib/utils";
 import { fadeUp, staggerContainer } from "@/styles/animations";
-import type { TeamMember } from "@/lib/team";
+import { teamInitials, type TeamMember } from "@/lib/team";
 
 interface TeamGridProps {
   members: TeamMember[];
 }
-
-const COMING_SOON_SLOTS = 2;
 
 export function TeamGrid({ members }: TeamGridProps) {
   return (
@@ -25,15 +23,19 @@ export function TeamGrid({ members }: TeamGridProps) {
           variants={fadeUp}
           className="text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl"
         >
-          Meet the People Behind the Magic
+          The Team Behind Topnotch Tech Innovations Ltd
         </motion.h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-brand-muted">
+          The leadership team setting direction, building the technology, running delivery
+          and shaping the creative work behind Topnotch Tech.
+        </p>
 
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
         >
           {members.map((member) => (
             <motion.div
@@ -53,8 +55,11 @@ export function TeamGrid({ members }: TeamGridProps) {
                     className="h-16 w-16 rounded-full object-cover"
                   />
                 ) : (
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gray-100 text-brand-muted">
-                    <UserRound size={28} />
+                  <span
+                    aria-hidden="true"
+                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-blue font-display text-lg font-semibold text-white"
+                  >
+                    {teamInitials(member.name)}
                   </span>
                 )}
                 <div>
@@ -65,44 +70,23 @@ export function TeamGrid({ members }: TeamGridProps) {
                 </div>
               </div>
               <p className="mt-4 text-sm text-brand-muted">{member.bio}</p>
-              <div className="mt-4 flex items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 {member.linkedin && (
-                  <Link
-                    href={member.linkedin}
-                    aria-label={`${member.name} on LinkedIn`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue text-white transition-colors duration-200 hover:bg-brand-orange"
-                  >
-                    <Linkedin size={14} />
-                  </Link>
+                  <Link href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue text-white transition-colors duration-200 hover:bg-brand-orange"><Linkedin size={14} /></Link>
+                )}
+                {member.instagram && (
+                  <Link href={member.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on Instagram`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Instagram size={14} /></Link>
+                )}
+                {member.github && (
+                  <Link href={member.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on GitHub`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Github size={14} /></Link>
+                )}
+                {member.portfolio && (
+                  <Link href={member.portfolio} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} portfolio`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Globe size={14} /></Link>
                 )}
                 {member.twitter && (
-                  <Link
-                    href={member.twitter}
-                    aria-label={`${member.name} on Twitter`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"
-                  >
-                    <Twitter size={14} />
-                  </Link>
+                  <Link href={member.twitter} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on Twitter`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Twitter size={14} /></Link>
                 )}
               </div>
-            </motion.div>
-          ))}
-
-          {Array.from({ length: COMING_SOON_SLOTS }).map((_, index) => (
-            <motion.div
-              key={`coming-soon-${index}`}
-              variants={fadeUp}
-              className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 p-6 text-center"
-            >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-brand-muted">
-                <UserRound size={28} />
-              </span>
-              <p className="mt-4 font-display text-base font-semibold text-brand-muted">
-                Coming Soon
-              </p>
-              <p className="mt-1 text-sm text-brand-muted">
-                A new team member will be joining this seat soon.
-              </p>
             </motion.div>
           ))}
         </motion.div>
