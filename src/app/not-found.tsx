@@ -30,7 +30,7 @@ export default function NotFound() {
           variants={fadeUp}
           className="mt-4 font-display text-2xl font-semibold text-brand-navy sm:text-3xl"
         >
-          You're Exploring Uncharted Territory.
+          You&apos;re Exploring Uncharted Territory.
         </motion.h1>
 
         <motion.p variants={fadeUp} className="mt-4 text-sm text-brand-muted">
