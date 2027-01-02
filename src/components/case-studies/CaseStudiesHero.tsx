@@ -33,7 +33,7 @@ export function CaseStudiesHero() {
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Proven Capability. <span className="text-brand-blue">Purposeful Execution.</span>
+            The Thinking, Technology and Execution Behind <span className="text-brand-blue">Meaningful Outcomes.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">

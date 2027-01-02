@@ -19,7 +19,7 @@ export function PortfolioHero() {
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Proven Capability. <span className="text-brand-blue">Purposeful Execution.</span>
+            Good Work Goes <span className="text-brand-blue">Beyond Looking Good.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 text-base text-brand-muted">

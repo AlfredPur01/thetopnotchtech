@@ -41,17 +41,16 @@ present with an explicit note that file storage is not yet connected.
       project assessment form, newsletter route.
 - [x] Navigation + footer (page 14); placeholder social links removed
       (no verified social profiles on file).
-- [ ] Academy `/academy`, Free Tools `/tools` (working calculators).
-- [ ] Brand tokens + homepage 15-section architecture (master brief hero).
-- [ ] 11 service pages, pricing preselect, about.
-- [ ] Careers additions (Security Architect, Cyber Threat Intelligence,
-      Solutions Architect, Full-Stack), `/careers/apply`,
-      `/careers/talent-network`, search/filters.
-- [ ] Competitive acquisition pages (9), industries (10 + index),
-      country pages (9, noindex until genuinely localized).
-- [ ] SEO: sitemap, robots, canonical/OG, structured data (truthful only).
-- [ ] Security headers, rate limiting, spam protection.
-- [ ] Testing checklist §35, screenshots, final report §38.
+- [x] Academy `/academy` (honest empty state, links existing `/e-learning`), Free Tools `/tools` (7 working calculators/assessments, labelled estimates).
+- [x] Brand tokens + homepage hero/outcomes (master brief); unverified testimonials removed from homepage pending verification.
+- [x] 11 service pages (13-part structure), pricing preselect, about/portfolio/case-study headlines.
+- [x] Careers additions (37 roles total), `/careers/apply`, `/careers/talent-network`, search/filters.
+- [x] Competitive acquisition pages (9), industries (10 + index), country pages (9, noindex until genuinely localized), `/book-a-call`.
+- [x] SEO foundations: sitemap, robots, metadataBase/OG defaults. Structured data pending verified organization details.
+- [x] Security headers, in-memory rate limiting, honeypot field support. Shared-store limiting + upload storage pending backend.
+- [~] Testing: typecheck, lint, production build pass; live route checks on
+      thetopnotchtech.vercel.app. Screenshots/responsive device checks and
+      Lighthouse still to run with browser tooling.
 
 ## Blockers / verification needed from Alfred
 

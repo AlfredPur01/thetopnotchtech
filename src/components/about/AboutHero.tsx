@@ -22,7 +22,7 @@ export function AboutHero() {
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            We Build the Digital Infrastructure for Your <span className="text-brand-blue">Next Stage of Growth.</span>
+            We Believe Technology Should <span className="text-brand-blue">Move Businesses Forward.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 text-base text-brand-muted">
