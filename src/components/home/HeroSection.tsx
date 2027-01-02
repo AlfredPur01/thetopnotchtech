@@ -16,7 +16,7 @@ const HERO_STATS: HeroStat[] = [
   { value: "Senior-led", label: "execution" },
   { value: "Transparent", label: "project scope" },
   { value: "Milestone-based", label: "delivery" },
-  { value: "Full ownership", label: "of your assets" },
+  { value: "Ownership", label: "of agreed project assets" },
 ];
 
 export function HeroSection() {
@@ -32,19 +32,21 @@ export function HeroSection() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            TECHNOLOGY. STRATEGY. EXECUTION.
+            STRATEGY · ENGINEERING · INTELLIGENCE
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-blue sm:text-5xl lg:text-6xl"
           >
-            We Build the Digital Infrastructure for Your{" "}
-            <span className="text-brand-orange">Next Stage of Growth.</span>
+            Your Next Competitive Advantage Is{" "}
+            <span className="text-brand-orange">Waiting to Be Built.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">
-            From ambitious startups launching their first product to established businesses transforming their operations, we bring together software engineering, brand strategy, artificial intelligence and digital growth to turn complex business challenges into lasting competitive advantages.
+            We partner with ambitious founders and forward-thinking businesses to engineer
+            digital products, modernize operations and build technology that moves business
+            forward.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
@@ -52,7 +54,7 @@ export function HeroSection() {
               href="/contact"
               className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
             >
-              Book a Strategy Call
+              Discuss Your Project
             </Link>
             <Link
               href="/portfolio"

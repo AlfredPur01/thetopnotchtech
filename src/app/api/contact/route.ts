@@ -16,6 +16,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     body.company ? `Company or organization: ${body.company}` : "",
     body.website ? `Website or product: ${body.website}` : "",
     `Goal: ${goal}`,
+    body.engagement ? `Selected engagement: ${body.engagement}` : "",
     `Estimated project investment: ${body.investment || body.budget || "Not specified"}`,
     `Preferred timeline: ${body.timeline || "Not specified"}`,
     "",

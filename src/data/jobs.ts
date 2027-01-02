@@ -1160,7 +1160,117 @@ export const JOBS: JobListing[] = [
     "specialization": "Senior Quality Assurance Automation Engineer",
     "notes": [],
     "cta": "Apply for This Position"
-  }
+  },
+{
+  "slug": "senior-security-architect",
+  "title": "Senior Security Architect",
+  "category": "Cybersecurity",
+  "department": "Cybersecurity & Digital Resilience",
+  "about": [
+    "We are seeking a senior security architect capable of designing security into systems from the beginning, rather than inspecting it in at the end.",
+    "You will define security architecture across applications, cloud environments and integrations, balancing protection, usability and delivery speed."
+  ],
+  "responsibilities": [
+    "Define security architecture and standards for products and platforms.",
+    "Conduct threat modelling and architecture reviews.",
+    "Evaluate identity, access and data-protection designs.",
+    "Guide engineering teams on secure design decisions.",
+    "Assess third-party and integration security risks.",
+    "Document security decisions and residual risk clearly."
+  ],
+  "requirements": [
+    "Deep experience in security architecture for web, mobile or cloud systems.",
+    "Strong understanding of identity, cryptography fundamentals and network security.",
+    "Familiarity with frameworks such as NIST and ISO 27001.",
+    "Ability to communicate risk in business terms.",
+    "Demonstrable professional experience in the relevant specialization.",
+    "Strong ethical and responsible security practices."
+  ],
+  "specialization": "Security architecture",
+  "notes": [],
+  "cta": "Apply for Your Cybersecurity Specialization"
+},
+{
+  "slug": "senior-cyber-threat-intelligence-analyst",
+  "title": "Senior Cyber Threat Intelligence Analyst",
+  "category": "Cybersecurity",
+  "department": "Cybersecurity & Digital Resilience",
+  "about": [
+    "We are seeking a cyber threat intelligence analyst who can turn threat information into decisions that protect our clients and products.",
+    "You will track relevant threat actors, vulnerabilities and campaigns, and translate them into prioritized defensive actions."
+  ],
+  "responsibilities": [
+    "Monitor and analyze emerging threats and vulnerabilities.",
+    "Produce clear intelligence briefings for technical and business audiences.",
+    "Map threats to client environments and recommend mitigations.",
+    "Support detection engineering with threat-informed use cases.",
+    "Maintain structured records of sources, confidence and findings."
+  ],
+  "requirements": [
+    "Professional experience in threat intelligence or security operations.",
+    "Understanding of attacker tactics, techniques and procedures.",
+    "Strong analytical writing and source-evaluation skills.",
+    "Familiarity with established threat frameworks.",
+    "Strong ethical and responsible security practices."
+  ],
+  "specialization": "Cyber threat intelligence",
+  "notes": [],
+  "cta": "Apply for Your Cybersecurity Specialization"
+},
+{
+  "slug": "senior-solutions-architect",
+  "title": "Senior Solutions Architect",
+  "category": "Infrastructure & Quality",
+  "department": "Cloud Infrastructure & Platform Engineering",
+  "about": [
+    "We are seeking a senior solutions architect who can translate business objectives into coherent technical architectures across software, data and cloud.",
+    "You will lead architecture decisions on client engagements, balancing scalability, security, cost and delivery reality."
+  ],
+  "responsibilities": [
+    "Design end-to-end solution architectures for client products and platforms.",
+    "Evaluate build, buy and integration options with clear trade-offs.",
+    "Define technical standards, patterns and non-functional requirements.",
+    "Review designs and implementations for architectural integrity.",
+    "Communicate architecture to executives and engineering teams alike."
+  ],
+  "requirements": [
+    "Significant experience architecting production software systems.",
+    "Strong knowledge of cloud platforms, APIs and data architecture.",
+    "Understanding of security, reliability and cost optimization.",
+    "Excellent documentation and stakeholder communication skills."
+  ],
+  "specialization": "Solution architecture",
+  "notes": [],
+  "cta": "Apply for This Position"
+},
+{
+  "slug": "senior-full-stack-engineer",
+  "title": "Senior Full-Stack Engineer",
+  "category": "Backend & Platform Engineering",
+  "department": "Software Engineering",
+  "about": [
+    "We are seeking senior full-stack engineers capable of owning features end to end, from database and API design to polished user interfaces.",
+    "You will work across modern JavaScript/TypeScript ecosystems and backend services, making thoughtful decisions about performance, scalability and maintainability."
+  ],
+  "responsibilities": [
+    "Design and build full-stack web applications and APIs.",
+    "Model data and implement secure authentication and authorization.",
+    "Build responsive, accessible user interfaces.",
+    "Write automated tests and maintain CI/CD quality gates.",
+    "Review code and contribute to architecture decisions.",
+    "Collaborate with designers, product managers and clients."
+  ],
+  "requirements": [
+    "Typically 5+ years of professional software development experience, or equivalent demonstrated expertise.",
+    "Advanced JavaScript and TypeScript knowledge.",
+    "Deep proficiency in at least one frontend framework and one backend stack.",
+    "Strong understanding of databases, API design and web security.",
+    "Demonstrable experience delivering production applications."
+  ],
+  "specialization": "Full-stack TypeScript / modern web",
+  "notes": [],
+  "cta": "Apply for This Position"
+}
 ];
 
 export const JOB_CATEGORIES: { category: string; jobs: JobListing[] }[] = (() => {

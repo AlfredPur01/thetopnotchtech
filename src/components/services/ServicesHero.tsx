@@ -51,7 +51,7 @@ export function ServicesHero() {
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Everything You Need to Build, Transform and <span className="text-brand-blue">Scale Your Business.</span>
+            Technology Solutions Designed Around Your <span className="text-brand-blue">Business Ambition.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">

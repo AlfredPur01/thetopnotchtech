@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -20,6 +21,17 @@ const DEPARTMENTS = [
 ];
 
 export function OpenRoles() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All categories");
+  const visibleCategories = JOB_CATEGORIES.map(({ category: cat, jobs }) => ({
+    category: cat,
+    jobs: jobs.filter(
+      (job) =>
+        (category === "All categories" || cat === category) &&
+        (job.title.toLowerCase().includes(query.toLowerCase()) ||
+          job.specialization.toLowerCase().includes(query.toLowerCase())),
+    ),
+  })).filter(({ jobs }) => jobs.length > 0);
   return (
     <section id="open-roles" className="bg-brand-light py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -61,8 +73,40 @@ export function OpenRoles() {
             that matches your expertise and apply below.
           </motion.p>
 
+          <div className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-[2fr_1fr]">
+            <div>
+              <label htmlFor="role-search" className="sr-only">Search roles</label>
+              <input
+                id="role-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search roles or specializations…"
+                className="w-full rounded border bg-white p-3"
+              />
+            </div>
+            <div>
+              <label htmlFor="role-category" className="sr-only">Filter by category</label>
+              <select
+                id="role-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full rounded border bg-white p-3"
+              >
+                <option>All categories</option>
+                {JOB_CATEGORIES.map(({ category: cat }) => (
+                  <option key={cat}>{cat}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          {visibleCategories.length === 0 && (
+            <p className="mt-10 text-center text-sm text-brand-muted">
+              No roles match your search. Try another keyword, or join our talent network below.
+            </p>
+          )}
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {JOB_CATEGORIES.map(({ category, jobs }) => (
+            {visibleCategories.map(({ category, jobs }) => (
               <motion.div
                 key={category}
                 variants={fadeUp}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const GOALS = [
@@ -43,13 +43,35 @@ const TIMELINES = [
 const inputClass = "w-full rounded border p-3";
 const labelClass = "block text-sm font-medium text-brand-blue";
 
+const ENGAGEMENTS: Record<string, { label: string; goal: string; investment: string }> = {
+  "brand-sprint": { label: "Brand Architecture Sprint ($2,500–$5,000)", goal: "Develop or reposition a brand", investment: "$2,500–$5,000" },
+  website: { label: "Conversion-Focused Website ($3,500–$9,000)", goal: "Develop or redesign a website", investment: "$5,000–$10,000" },
+  mvp: { label: "Product Launch & MVP Engineering ($7,500–$20,000)", goal: "Validate and develop an MVP", investment: "$10,000–$20,000" },
+  growth: { label: "Strategic Growth Partnership ($1,500–$4,000/month)", goal: "Improve marketing and customer acquisition", investment: "$2,500–$5,000" },
+  "ai-automation": { label: "AI & Automation Assessment (from $2,000)", goal: "Introduce AI or automation", investment: "Under $2,500" },
+  pod: { label: "Dedicated Product Engineering Team ($4,000–$8,000/month)", goal: "Extend an existing technology team", investment: "$5,000–$10,000" },
+};
+
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [engagement, setEngagement] = useState("");
+  const [goal, setGoal] = useState("");
+  const [investment, setInvestment] = useState("");
+
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("engagement") ?? "";
+    const preset = ENGAGEMENTS[key];
+    if (preset) {
+      setEngagement(preset.label);
+      setGoal(preset.goal);
+      setInvestment(preset.investment);
+    }
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
-    const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const body = { ...Object.fromEntries(new FormData(e.currentTarget).entries()), engagement };
     try {
       const r = await fetch("/api/contact", {
         method: "POST",
@@ -93,6 +115,11 @@ export function ContactForm() {
         The more clearly we understand your objectives, the more effectively we can determine how
         to approach your requirements.
       </p>
+      {engagement && (
+        <p className="mt-6 rounded-md border border-brand-orange/30 bg-brand-orange/10 px-4 py-3 text-sm text-brand-blue">
+          Selected engagement: <strong>{engagement}</strong>
+        </p>
+      )}
       <form onSubmit={submit} className="mt-8 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className={labelClass}>Full name</label>
@@ -112,7 +139,7 @@ export function ContactForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="goal" className={labelClass}>What are you looking to accomplish?</label>
-          <select id="goal" required name="goal" className={inputClass} defaultValue="">
+          <select id="goal" required name="goal" className={inputClass} value={goal} onChange={(e) => setGoal(e.target.value)}>
             <option value="" disabled>Select an option</option>
             {GOALS.map((goal) => (
               <option key={goal}>{goal}</option>
@@ -121,7 +148,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="investment" className={labelClass}>Estimated project investment</label>
-          <select id="investment" required name="investment" className={inputClass} defaultValue="">
+          <select id="investment" required name="investment" className={inputClass} value={investment} onChange={(e) => setInvestment(e.target.value)}>
             <option value="" disabled>Select a range</option>
             {INVESTMENTS.map((range) => (
               <option key={range}>{range}</option>

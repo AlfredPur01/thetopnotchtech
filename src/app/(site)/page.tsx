@@ -1,6 +1,7 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustedBy } from "@/components/home/TrustedBy";
 import { ProblemAwareness } from "@/components/home/ProblemAwareness";
+import { OutcomeDiscovery } from "@/components/home/OutcomeDiscovery";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { WhyUs } from "@/components/home/WhyUs";
 import { OurProcess } from "@/components/home/OurProcess";
@@ -10,12 +11,10 @@ import { InternationalProof } from "@/components/home/InternationalProof";
 import { CaseStudiesPreview } from "@/components/home/CaseStudiesPreview";
 import { TeamPreview } from "@/components/home/TeamPreview";
 import { LatestInsights } from "@/components/home/LatestInsights";
-import { TestimonialsGrid } from "@/components/ui/TestimonialsGrid";
 import { FAQAccordion, type FAQItem } from "@/components/ui/FAQAccordion";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { getCaseStudies } from "@/lib/case-studies";
 import { getBlogPosts } from "@/lib/blog";
-import { getTestimonialsByPlacement } from "@/lib/testimonials";
 import { getTeamMembers } from "@/lib/team";
 
 const HOME_FAQ_ITEMS: FAQItem[] = [
@@ -49,10 +48,9 @@ const HOME_FAQ_ITEMS: FAQItem[] = [
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [caseStudies, blogPosts, testimonials, teamMembers] = await Promise.all([
+  const [caseStudies, blogPosts, teamMembers] = await Promise.all([
     getCaseStudies(),
     getBlogPosts(),
-    getTestimonialsByPlacement("home"),
     getTeamMembers(),
   ]);
 
@@ -61,12 +59,12 @@ export default async function HomePage() {
       <HeroSection />
       <TrustedBy />
       <ProblemAwareness />
+      <OutcomeDiscovery />
       <ServicesOverview />
       <WhyUs />
-      <Industries />
       <CaseStudiesPreview caseStudies={caseStudies} />
-      <TestimonialsGrid id="testimonials" heading="What Our Clients Say" testimonials={testimonials} />
       <OurProcess />
+      <Industries />
       <InternationalProof />
       <PackagesPreview />
       <TeamPreview members={teamMembers} />

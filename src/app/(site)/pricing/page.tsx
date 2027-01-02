@@ -26,7 +26,7 @@ export default function PricingPage() {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">Investment overview</p>
           <h1 className="mt-4 font-display text-4xl font-semibold text-brand-blue sm:text-5xl">
-            The Right Engagement for Your Next Stage.
+            Clear Investments. Defined Scope. Purposeful Execution.
           </h1>
           <p className="mt-6 text-base text-brand-muted">
             Whether you are launching something new, modernizing an existing business or strengthening your internal capabilities, our engagement models provide a structured starting point. Senior-led execution. Transparent project scope. Milestone-based delivery. Full ownership of your assets.
