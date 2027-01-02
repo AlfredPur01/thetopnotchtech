@@ -33,7 +33,14 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
   return (
     <section id="case-studies-list" className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-3">
+        <h2 className="font-display text-2xl font-semibold text-brand-blue sm:text-3xl">
+          Verified client studies and illustrative capability studies
+        </h2>
+        <p className="mt-3 max-w-3xl text-brand-muted">
+          Verified engagements and illustrative capability studies are labelled separately, so
+          conceptual work is never presented as a named client result.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <span className="flex items-center gap-2 text-sm font-medium text-brand-blue">
             <ListFilter size={16} />
             Filter by proof type:
@@ -45,7 +52,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
               onClick={() => setActiveFilter(industry)}
               aria-pressed={activeFilter === industry}
               className={cn(
-                "rounded-md border px-4 py-2 text-sm font-medium transition-colors duration-200",
+                "min-h-[44px] rounded-md border px-4 py-2 text-sm font-medium transition-colors duration-200",
                 activeFilter === industry
                   ? "border-brand-blue bg-brand-blue text-white"
                   : "border-gray-300 text-brand-blue hover:border-brand-blue"

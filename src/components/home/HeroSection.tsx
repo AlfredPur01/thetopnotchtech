@@ -93,6 +93,7 @@ export function HeroSection() {
             placeholder="blur"
             blurDataURL={BLUR_DATA_URL}
             priority
+            sizes="(max-width: 1024px) 100vw, 640px"
             className="h-auto w-full rounded-2xl"
           />
 

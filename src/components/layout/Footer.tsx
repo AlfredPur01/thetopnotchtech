@@ -66,7 +66,7 @@ export function Footer() {
 
           {FOOTER_COLUMNS.map((column) => (
             <div key={column.heading}>
-              <h3 className="text-sm font-semibold text-brand-orange">{column.heading}</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-white">{column.heading}</h3>
               <ul className="mt-4 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -84,7 +84,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-8">
-          <h3 className="text-sm font-semibold text-brand-orange">Connect with us</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-white">Connect with us</h3>
           <p className="mt-3 text-sm text-gray-300">
             <a href="mailto:info@topnotchtech.com" className="hover:text-white">
               info@topnotchtech.com

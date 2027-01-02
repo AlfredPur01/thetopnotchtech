@@ -4,6 +4,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* Slide-in animations start off-canvas; clip prevents a horizontal
+     scrollbar without breaking position: sticky. */
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 body {

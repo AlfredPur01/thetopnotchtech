@@ -125,7 +125,7 @@ export function Navbar() {
         initial={false}
         animate={isScrolled || openGroup ? "scrolled" : "top"}
         variants={{
-          top: { backgroundColor: "rgba(255,255,255,0)", boxShadow: "0 0 0 rgba(0,0,0,0)" },
+          top: { backgroundColor: "rgba(255,255,255,0.96)", boxShadow: "0 1px 0 rgba(10,22,40,0.06)" },
           scrolled: {
             backgroundColor: "rgba(255,255,255,1)",
             boxShadow: "0 4px 16px rgba(10,22,40,0.08)",

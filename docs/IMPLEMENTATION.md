@@ -64,3 +64,48 @@ present with an explicit note that file storage is not yet connected.
 - Custom domain `www.thetopnotchtech.com` is attached to a separate Vercel
   project; updates deploy to `thetopnotchtech.vercel.app` until the domain
   is moved or that project redeploys main.
+
+## Next phase (2027-01-02, Alfred: "Go ahead")
+
+- Responsive audit (headless Chrome, local production build; live site not
+  reachable from the sandbox browser): 13 pages x widths
+  320/375/390/430/768/1024/1280/1440/1920. Found horizontal overflow on
+  26/117 checks from slide-in animations starting off-canvas; fixed with
+  `overflow-x: clip` on html/body. Case-studies heading skip fixed (added
+  H2 + proof-type explanation). Filter buttons raised to 44px touch height.
+  Navbar top state now solid white (dark service heroes made nav unreadable).
+  Screenshots: workspace/proactivity/topnotch-screenshots-2027-01-02/
+  (14 PNGs, local build).
+- Lighthouse (local build, throttled mobile): home performance 42,
+  accessibility 96, best-practices 96, SEO 100, LCP 6.0s, CLS 0, TBT 4010ms;
+  home desktop 61/96/96/100, LCP 4.3s; careers mobile 69/96/96, SEO 66
+  (is-crawlable audit reflects local/noindex signals — verify on live).
+  Local CPU throttling inflates timings; treat as directional, re-measure
+  on the live deployment. Cheap wins applied: footer heading contrast
+  (orange on navy failed), favicon (was 404), hero image `sizes`.
+- Structured data: Organization + WebSite site-wide; Service +
+  BreadcrumbList on service pages; BlogPosting + BreadcrumbList on articles.
+  Verified details only; no ratings/reviews; no JobPosting for talent-pool
+  roles.
+- Service pages: per-service visual identity within brand tokens (icon,
+  hero treatment, motif line, numbered capabilities). Portfolio/case-study
+  filter touch targets and heading order polished.
+- Blog: search + category filter with result count; article table of
+  contents from H2s with anchor ids.
+- Country pages: unique overlap/pricing/focus/FAQ content per market via
+  shared CountryPageView; still noindex until market proof is verified.
+- Forms backend: `src/lib/server/form-delivery.ts`. Contact/careers/
+  newsletter now deliver through whichever destination is configured in
+  Vercel env vars — FORM_WEBHOOK_URL (+FORM_WEBHOOK_SECRET), or Resend
+  (RESEND_API_KEY + FORM_NOTIFICATION_EMAIL + FORM_FROM_EMAIL), or legacy
+  BACKEND_API_URL if explicitly set. Unconfigured/failing = honest 503,
+  never false success. Webhook path verified end-to-end locally (200 +
+  payload received); invalid input 400; CV name/type/size validated
+  server-side (PDF/DOC/DOCX, 5 MB). See `.env.example`.
+  STILL NEEDED FROM ALFRED: set one delivery option in Vercel env vars;
+  CV upload storage (CV_STORAGE_WEBHOOK_URL placeholder documented, file
+  itself still not transmitted); calendar scheduling link; verified
+  logos/testimonials/metrics/socials; per-role recruitment conditions;
+  Academy program details; move www domain to this Vercel project.
+  Note: site still shows info@/careers@topnotchtech.com addresses from the
+  original build — ownership unverified, confirm or replace.

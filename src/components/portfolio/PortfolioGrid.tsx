@@ -36,7 +36,7 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
               className={cn(
-                "rounded-md border px-4 py-2 text-sm font-medium transition-colors duration-200",
+                "min-h-[44px] rounded-md border px-4 py-2 text-sm font-medium transition-colors duration-200",
                 activeFilter === filter
                   ? "border-brand-blue bg-brand-blue text-white"
                   : "border-gray-300 text-brand-blue hover:border-brand-blue"
