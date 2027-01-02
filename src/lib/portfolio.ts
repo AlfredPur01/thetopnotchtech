@@ -68,7 +68,7 @@ async function getBackendProjectBySlug(slug: string): Promise<BackendPortfolioPr
   }
 }
 
-/** Published projects only — for public site pages. */
+/** Published projects only for public site pages. */
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
   try {
     const { projects } = await backendFetch<{ projects: BackendPortfolioProject[] }>(
@@ -88,7 +88,7 @@ export async function getPortfolioProjectBySlug(slug: string): Promise<Portfolio
   );
 }
 
-/** All projects regardless of status — for the admin dashboard only. */
+/** All projects regardless of status for the admin dashboard only. */
 export async function getAllPortfolioProjectsForAdmin(): Promise<PortfolioProject[]> {
   const { projects } = await backendFetch<{ projects: BackendPortfolioProject[] }>("/portfolio?limit=50");
   return projects.map(fromBackend);

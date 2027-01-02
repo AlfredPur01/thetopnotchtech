@@ -65,12 +65,12 @@ export async function backendFetch<T>(path: string, options: BackendFetchOptions
     finalHeaders.Authorization = `Bearer ${await getServiceToken()}`;
   }
 
-  // Content here is admin-editable and expected to change frequently — never
+  // Content here is admin-editable and expected to change frequently; never
   // let Next.js's fetch data cache serve a stale response.
   let res = await fetch(`${BACKEND_API_URL}${path}`, { cache: "no-store", ...rest, headers: finalHeaders });
 
   if (auth && res.status === 401) {
-    // Session may have been invalidated server-side — retry once with a fresh token.
+    // Session may have been invalidated server-side; retry once with a fresh token.
     cachedToken = null;
     finalHeaders.Authorization = `Bearer ${await getServiceToken()}`;
     res = await fetch(`${BACKEND_API_URL}${path}`, { cache: "no-store", ...rest, headers: finalHeaders });

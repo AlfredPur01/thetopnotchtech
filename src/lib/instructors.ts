@@ -9,7 +9,7 @@ export interface Instructor {
 }
 
 /**
- * There's no standalone instructor directory in the backend — instructors
+ * There's no standalone instructor directory in the backend; instructors
  * are derived from whoever teaches at least one published course.
  */
 export async function getInstructors(): Promise<Instructor[]> {

@@ -9,7 +9,7 @@ export async function verifyAdminCredentials(email: string, password: string): P
   }
 
   // Bcrypt hashes contain `$`, which Next.js's env loader treats as variable-expansion
-  // syntax and silently mangles — stored base64-encoded to avoid that.
+  // syntax and silently mangles; stored base64-encoded to avoid that.
   const adminPasswordHash = Buffer.from(adminPasswordHashBase64, "base64").toString("utf-8");
 
   if (email.trim().toLowerCase() !== adminEmail.trim().toLowerCase()) {

@@ -99,10 +99,10 @@ async function getBackendPostBySlug(slug: string): Promise<BackendPost | undefin
 }
 
 // ---------------------------------------------------------------------------
-// Public API (unchanged signatures — callers don't need to change)
+// Public API (unchanged signatures; callers don't need to change)
 // ---------------------------------------------------------------------------
 
-/** Published posts only, newest first — for public site pages. */
+/** Published posts only, newest first for public site pages. */
 export async function getBlogPosts(): Promise<BlogPost[]> {
   try {
     const { posts } = await backendFetch<{ posts: BackendPost[] }>(
@@ -125,7 +125,7 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | undefi
   );
 }
 
-/** All case studies regardless of status — for the admin dashboard only. */
+/** All case studies regardless of status for the admin dashboard only. */
 export async function getAllBlogPostsForAdmin(): Promise<BlogPost[]> {
   const { posts } = await backendFetch<{ posts: BackendPost[] }>("/posts?type=blog&limit=50");
   return posts

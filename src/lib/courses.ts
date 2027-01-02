@@ -107,7 +107,7 @@ function fromBackend(row: BackendCourse): Course {
   };
 }
 
-/** Published courses — for public site pages. */
+/** Published courses for public site pages. */
 export async function getCourses(): Promise<Course[]> {
   try {
     const { courses } = await backendFetch<{ courses: BackendCourse[] }>("/courses?status=published&limit=50");
@@ -145,7 +145,7 @@ export async function getCourseBySlug(slug: string): Promise<CourseDetail | unde
 }
 
 // ---------------------------------------------------------------------------
-// Admin — course metadata CRUD only. There's no visual curriculum
+// Admin: course metadata CRUD only. There's no visual curriculum
 // (modules/lessons) editor here; those are managed via the backend API
 // directly for now.
 // ---------------------------------------------------------------------------
@@ -163,7 +163,7 @@ export interface CourseInput {
   status: CourseStatus;
 }
 
-/** Draft/published courses — for the admin dashboard only (archived = deleted). */
+/** Draft/published courses for the admin dashboard only (archived = deleted). */
 export async function getAllCoursesForAdmin(): Promise<Course[]> {
   const { courses } = await backendFetch<{ courses: BackendCourse[] }>("/courses?limit=50");
   return courses.filter((c) => c.status !== "archived").map(fromBackend);

@@ -97,7 +97,7 @@ async function getBackendCaseStudyBySlug(slug: string): Promise<BackendCaseStudy
   }
 }
 
-/** Published case studies only — for public site pages. */
+/** Published case studies only for public site pages. */
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   try {
     const { caseStudies } = await backendFetch<{ caseStudies: BackendCaseStudy[] }>(
@@ -117,7 +117,7 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | unde
   );
 }
 
-/** All case studies regardless of status — for the admin dashboard only. */
+/** All case studies regardless of status for the admin dashboard only. */
 export async function getAllCaseStudiesForAdmin(): Promise<CaseStudy[]> {
   const { caseStudies } = await backendFetch<{ caseStudies: BackendCaseStudy[] }>("/case-studies?limit=50");
   return caseStudies.map(fromBackend);
