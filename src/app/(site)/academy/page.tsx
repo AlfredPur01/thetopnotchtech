@@ -87,9 +87,14 @@ export default function AcademyPage() {
               course information will be published here as soon as they are available. Tell us
               which pathway interests you and we will let you know when enrollment opens.
             </p>
-            <Link href="/contact" className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">
-              Register Your Interest
-            </Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
+              <Link href="/contact" className="inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">
+                Register Your Interest
+              </Link>
+              <Link href="/e-learning" className="inline-block rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors hover:bg-brand-light">
+                Existing E-Learning Platform
+              </Link>
+            </div>
           </div>
 
           <div className="mt-16 grid gap-12 lg:grid-cols-2">

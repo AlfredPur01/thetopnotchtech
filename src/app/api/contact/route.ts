@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { backendFetch, BackendError } from "@/lib/server/backend-client";
+import { rateLimited } from "@/lib/server/rate-limit";
 
 export async function POST(request: Request): Promise<NextResponse> {
   const body = await request.json().catch(() => ({}));
+  if (rateLimited(request)) return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  if (body.company_website) return NextResponse.json({ success: true });
   const goal = body.goal || (Array.isArray(body.services) ? body.services.join(", ") : "");
   if (
     !body.fullName?.trim() ||

@@ -15,9 +15,21 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Topnotch Tech Innovations | Digital Marketing, Software & Branding",
+  metadataBase: new URL("https://www.thetopnotchtech.com"),
+  title: {
+    default: "Topnotch Tech Innovations | Engineering Growth. Building What Matters.",
+    template: "%s",
+  },
   description:
-    "Topnotch Tech Innovations empowers startups and SMEs across Africa with digital marketing, software development, and branding solutions that drive growth.",
+    "An integrated technology, product engineering, creative strategy and business transformation company helping ambitious businesses solve complex challenges, unlock opportunities and build scalable digital capabilities.",
+  openGraph: {
+    type: "website",
+    siteName: "Topnotch Tech Innovations Limited",
+    title: "Topnotch Tech Innovations | Engineering Growth. Building What Matters.",
+    description:
+      "The Architecture of Digital Advantage: software engineering, AI, cybersecurity, product design, branding and digital growth for ambitious businesses.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 interface RootLayoutProps {
