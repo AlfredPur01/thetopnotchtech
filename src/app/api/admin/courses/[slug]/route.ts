@@ -23,7 +23,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 }
 
 export async function DELETE(_request: NextRequest, { params }: RouteParams) {
-  // No hard delete on the backend — mirrors the posts/blog pattern of
+  // No hard delete on the backend; mirrors the posts/blog pattern of
   // archiving instead of destroying course data (enrolments may reference it).
   try {
     await updateCourse(params.slug, { status: "archived" });

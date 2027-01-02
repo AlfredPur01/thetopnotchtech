@@ -28,7 +28,7 @@ const CONTACT_CHANNELS: ContactChannel[] = [
   {
     icon: MessageCircle,
     title: "Working Hours",
-    value: "WAT — full UK/EU overlap, US-East mornings",
+    value: "WAT: full UK/EU overlap, US-East mornings",
     href: "/pricing",
   },
   {

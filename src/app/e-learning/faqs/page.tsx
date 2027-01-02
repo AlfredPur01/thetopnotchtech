@@ -29,7 +29,7 @@ const COURSES_FAQ: FAQItem[] = [
   {
     question: "How long do I have access to a course?",
     answer:
-      "For the duration listed on the course page — most courses include lifetime access.",
+      "For the duration listed on the course page; most courses include lifetime access.",
   },
   {
     question: "Do I get a certificate?",

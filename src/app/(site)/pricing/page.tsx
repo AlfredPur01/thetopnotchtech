@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 };
 
 const FAQ: FAQItem[] = [
-  { question: "Why is pricing in USD?", answer: "Most of our international clients budget in USD, GBP, EUR, AUD or CAD. We quote in USD and invoice in a currency we agree upfront. African engagements are scoped locally — talk to us." },
-  { question: "How do payments work?", answer: "Milestone payments tied to deliverables, agreed in writing before work starts. We confirm the payment method (bank transfer or agreed provider) in your proposal — no surprises, no open-ended hourly billing." },
+  { question: "Why is pricing in USD?", answer: "Most of our international clients budget in USD, GBP, EUR, AUD or CAD. We quote in USD and invoice in a currency we agree upfront. African engagements are scoped locally. Talk to us." },
+  { question: "How do payments work?", answer: "Milestone payments tied to deliverables, agreed in writing before work starts. We confirm the payment method (bank transfer or agreed provider) in your proposal: no surprises, no open-ended hourly billing." },
   { question: "Who owns the work?", answer: "You do. IP, source code, design files, ad accounts and data transfer to you on payment. We are happy to sign an NDA before discussing sensitive details." },
   { question: "What timezone overlap do we get?", answer: "We work from Nigeria (WAT, UTC+1): a full working day with the UK and Netherlands, US-East mornings, and structured async updates for Canada and Australia." },
   { question: "What is not included?", answer: "Ad spend, stock assets, third-party subscriptions and hosting fees are separate and always flagged before you commit. Every proposal states inclusions and exclusions plainly." },
-  { question: "Can we start small?", answer: "Yes — that is the point of the sprints and the AI audit. Prove the fit on a fixed-scope engagement before committing to anything larger." },
+  { question: "Can we start small?", answer: "Yes. That is the point of the sprints and the AI audit. Prove the fit on a fixed-scope engagement before committing to anything larger." },
 ];
 
 export default function PricingPage() {

@@ -91,7 +91,7 @@ export default async function InsightsPage() {
             Latest insights
           </h2>
           {posts.length === 0 ? (
-            <p className="mt-8 text-sm text-brand-muted">No articles published yet — check back soon.</p>
+            <p className="mt-8 text-sm text-brand-muted">No articles published yet. Check back soon.</p>
           ) : (
             <div className="mt-8 space-y-6">
               {posts.map((post) => (

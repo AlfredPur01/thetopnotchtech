@@ -28,7 +28,7 @@ const INVESTMENTS = [
   "$20,000–$50,000",
   "$50,000–$100,000",
   "$100,000+",
-  "African market — locally scoped engagement",
+  "African market: locally scoped engagement",
   "Investment not yet finalized",
 ];
 
@@ -134,7 +134,7 @@ export function ContactForm() {
           <input id="company" name="company" placeholder="Tell us about your business" className={inputClass} />
         </div>
         <div>
-          <label htmlFor="website" className={labelClass}>Website or product link — optional</label>
+          <label htmlFor="website" className={labelClass}>Website or product link (optional)</label>
           <input id="website" name="website" placeholder="Share an existing website or product, if available" className={inputClass} />
         </div>
         <div className="sm:col-span-2">

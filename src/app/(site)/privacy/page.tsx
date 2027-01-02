@@ -52,7 +52,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "Third-Party Services",
     content: [
-      "We may use trusted third-party tools — such as email delivery services, analytics providers, and payment processors — to operate our website and deliver our services. These providers only receive the information necessary to perform their function and are expected to handle your data securely and confidentially.",
+      "We may use trusted third-party tools, such as email delivery services, analytics providers, and payment processors, to operate our website and deliver our services. These providers only receive the information necessary to perform their function and are expected to handle your data securely and confidentially.",
     ],
   },
   {

@@ -211,7 +211,7 @@ export function CurriculumEditor({ courseId, modules }: CurriculumEditorProps) {
         )}
         {lessonForm.type === "quiz" && (
           <p className="text-xs text-brand-muted">
-            Quiz questions aren&apos;t editable yet — you can save the lesson placeholder now and add
+            Quiz questions aren&apos;t editable yet. You can save the lesson placeholder now and add
             questions once that&apos;s built.
           </p>
         )}

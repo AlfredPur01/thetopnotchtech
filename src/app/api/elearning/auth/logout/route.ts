@@ -12,7 +12,7 @@ export async function POST(): Promise<NextResponse> {
         headers: { Authorization: `Bearer ${token}` },
       });
     } catch {
-      // Best-effort — clear the cookie regardless of backend session cleanup.
+      // Best-effort; clear the cookie regardless of backend session cleanup.
     }
   }
 

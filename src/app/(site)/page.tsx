@@ -21,7 +21,7 @@ const HOME_FAQ_ITEMS: FAQItem[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "In the open: Brand Sprints $2,500–$5,000, websites $3,500–$9,000, MVP sprints $7,500–$20,000, growth from $1,500/month. See /pricing — then a free intro call gets you a fixed-scope proposal.",
+      "In the open: Brand Sprints $2,500–$5,000, websites $3,500–$9,000, MVP sprints $7,500–$20,000, growth from $1,500/month. See /pricing, then a free intro call gets you a fixed-scope proposal.",
   },
   {
     question: "How long does it take to complete a project?",
@@ -41,7 +41,7 @@ const HOME_FAQ_ITEMS: FAQItem[] = [
   {
     question: "Do you work with clients in the US, UK, Canada, Australia and the Netherlands?",
     answer:
-      "Yes — that is who these packages are built for. We work from Nigeria (WAT): full UK/EU overlap, US-East mornings, async updates for Canada and Australia. NDA on request, milestone payments, and you own the IP and source code.",
+      "Yes. That is who these packages are built for. We work from Nigeria (WAT): full UK/EU overlap, US-East mornings, async updates for Canada and Australia. NDA on request, milestone payments, and you own the IP and source code.",
   },
 ];
 

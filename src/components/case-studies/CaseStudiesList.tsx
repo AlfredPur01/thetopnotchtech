@@ -99,7 +99,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">
-                        {/illustrative/i.test(caseStudy.badge) ? "Illustrative capability study — not a named client claim" : "Verified client case study"}
+                        {/illustrative/i.test(caseStudy.badge) ? "Illustrative capability study, not a named client claim" : "Verified client case study"}
                       </p>
                       <h3 className="mt-2 font-display text-2xl font-semibold text-brand-blue">
                         {caseStudy.title}
@@ -157,7 +157,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
                   <blockquote className="mt-6 rounded-xl bg-brand-light p-4 text-sm italic text-brand-muted">
                     &ldquo;{caseStudy.testimonial.quote}&rdquo;
                     <footer className="mt-2 font-medium not-italic text-brand-blue">
-                      — {caseStudy.testimonial.name}, {caseStudy.testimonial.role}
+                      {caseStudy.testimonial.name}, {caseStudy.testimonial.role}
                     </footer>
                   </blockquote>
                   )}

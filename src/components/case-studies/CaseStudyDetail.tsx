@@ -103,7 +103,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
           >
             &ldquo;{caseStudy.testimonial.quote}&rdquo;
             <footer className="mt-3 font-medium not-italic text-brand-blue">
-              — {caseStudy.testimonial.name}, {caseStudy.testimonial.role}
+              {caseStudy.testimonial.name}, {caseStudy.testimonial.role}
             </footer>
           </motion.blockquote>)}
 

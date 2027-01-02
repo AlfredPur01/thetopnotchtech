@@ -60,7 +60,7 @@ export function AboutHero() {
             </span>
             <p className="mt-3 font-display text-sm font-semibold">Our Mission</p>
             <p className="mt-1 text-xs text-white/80">
-              To solve the underlying business challenges behind technology, brand and growth — not merely their symptoms.
+              To solve the underlying business challenges behind technology, brand and growth, not merely their symptoms.
             </p>
           </motion.div>
 
