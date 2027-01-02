@@ -1,6 +1,6 @@
 # dependencies
 node_modules/
-# this project uses pnpm (pnpm-lock.yaml) — ignore the npm lockfile generated locally
+# this project uses pnpm (pnpm-lock.yaml); ignore the npm lockfile generated locally
 package-lock.json
 
 # next.js

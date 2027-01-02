@@ -37,7 +37,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 ```
 src/
   app/
-    (site)/          Marketing pages — Home, About, Services, Contact, Blog, Case Studies
+    (site)/          Marketing pages: Home, About, Services, Contact, Blog, Case Studies
                       (share the main Navbar/Footer via (site)/layout.tsx)
     e-learning/       E-Learning platform pages (its own Navbar/Footer via e-learning/layout.tsx)
     api/contact/      Contact form submission endpoint
@@ -64,7 +64,7 @@ src/
 
 ## Notes
 
-- Image and logo paths (`/images/...`, `/logo/...`) are placeholders — drop real assets into `public/` at the matching paths.
+- Image and logo paths (`/images/...`, `/logo/...`) are placeholders; drop real assets into `public/` at the matching paths.
 - Case study and blog content lives in `src/lib/case-studies.ts` and `src/lib/blog.ts`; both the homepage previews and detail pages read from these single sources of truth.
 
 ---
