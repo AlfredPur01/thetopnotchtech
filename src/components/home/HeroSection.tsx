@@ -13,10 +13,10 @@ interface HeroStat {
 }
 
 const HERO_STATS: HeroStat[] = [
-  { value: "Weekly", label: "Live demos, not status theatre" },
-  { value: "Fixed", label: "Scope & price before we start" },
-  { value: "WAT", label: "Full UK/EU overlap, US-East mornings" },
-  { value: "24h", label: "Reply to every serious enquiry" },
+  { value: "Senior-led", label: "execution" },
+  { value: "Transparent", label: "project scope" },
+  { value: "Milestone-based", label: "delivery" },
+  { value: "Full ownership", label: "of your assets" },
 ];
 
 export function HeroSection() {
@@ -32,21 +32,19 @@ export function HeroSection() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            Brand · Product · Growth — one senior team
+            TECHNOLOGY. STRATEGY. EXECUTION.
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-blue sm:text-5xl lg:text-6xl"
           >
-            Your brand, product and growth team,{" "}
-            <span className="text-brand-orange">without agency overhead</span>
+            We Build the Digital Infrastructure for Your{" "}
+            <span className="text-brand-orange">Next Stage of Growth.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">
-            For founders and SMEs in the US, UK, Canada, Australia and the Netherlands — and
-            ambitious brands across Africa. Fixed-scope sprints, weekly live demos, and
-            overlapping working hours from Nigeria (WAT), at a fraction of local agency cost.
+            From ambitious startups launching their first product to established businesses transforming their operations, we bring together software engineering, brand strategy, artificial intelligence and digital growth to turn complex business challenges into lasting competitive advantages.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
@@ -54,13 +52,13 @@ export function HeroSection() {
               href="/contact"
               className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
             >
-              Book a free intro call
+              Book a Strategy Call
             </Link>
             <Link
-              href="/pricing"
+              href="/portfolio"
               className="rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"
             >
-              See packages & pricing
+              Explore Our Work
             </Link>
           </motion.div>
 

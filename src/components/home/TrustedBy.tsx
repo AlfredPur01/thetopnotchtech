@@ -49,9 +49,11 @@ export function TrustedBy() {
           variants={fadeUp}
           className="text-center text-xs font-medium uppercase tracking-widest text-brand-orange"
         >
-          Trusted by Startups, SMEs &amp; Growing Brands
+          Trusted by ambitious businesses
         </motion.p>
 
+        <p className="mx-auto mt-4 max-w-3xl text-center font-display text-2xl font-semibold text-brand-blue">Built alongside founders, innovators and forward-thinking brands.</p>
+        <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-brand-muted">We work with businesses that understand technology is not merely an operational necessity — it is an instrument for creating value, capturing opportunities and building competitive advantages.</p>
         <div className="mt-8 overflow-hidden">
           <motion.div
             className="flex items-center gap-12"

@@ -23,9 +23,10 @@ export function CaseStudiesPreview({ caseStudies }: CaseStudiesPreviewProps) {
           variants={fadeUp}
           className="text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl"
         >
-          Recent Success Stories
+          Proven Capability. Purposeful Execution.
         </motion.h2>
 
+        <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-brand-muted">Behind every meaningful technology solution is a business challenge worth solving. Explore how our team approaches complex problems across software engineering, product design, branding and digital transformation.</p>
         {caseStudies.length === 0 ? (
           <p className="mt-12 text-center text-sm text-brand-muted">
             No success stories published yet — check back soon.
@@ -77,6 +78,7 @@ export function CaseStudiesPreview({ caseStudies }: CaseStudiesPreviewProps) {
           ))}
         </motion.div>
         )}
+        <p className="mt-12 text-center"><Link href="/portfolio" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600">Explore Our Portfolio</Link></p>
       </div>
     </section>
   );

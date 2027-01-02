@@ -13,15 +13,24 @@ export function PackagesPreview() {
   return (
     <section id="packages" className="bg-brand-light py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-medium uppercase tracking-widest text-brand-orange">Transparent packages</p>
+        <p className="text-center text-xs font-medium uppercase tracking-widest text-brand-orange">Investment overview</p>
         <h2 className="mt-4 text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl">
-          Know the price before you ever talk to us
+          The Right Engagement for Your Next Stage.
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm text-brand-muted">
-          International pricing in USD. Every engagement starts with a free intro call and a
-          fixed-scope, fixed-price proposal — milestone payments, NDA on request, and you own
-          the IP and source code. Ad spend and third-party fees are separate.
+Whether you are launching something new, modernizing an existing business or strengthening your internal capabilities, our engagement models provide a structured starting point. International pricing in USD; milestone payments, NDA on request, and you own the IP and source code.
         </p>
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Project-Based Engagements", "Defined scope, clear deliverables and milestone-based execution for specific business challenges."],
+            ["Strategic Sprints", "Focused engagements designed to validate ideas, establish direction or rapidly develop a defined solution."],
+            ["Dedicated Technology Teams", "Integrated specialists supporting your product roadmap and ongoing development requirements."],
+            ["Growth Partnerships", "Continuous support across digital marketing, optimization, technology and business growth."],
+          ].map(([title, body]) => (
+            <article key={title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"><h3 className="font-display text-lg font-semibold text-brand-blue">{title}</h3><p className="mt-2 text-sm text-brand-muted">{body}</p></article>
+          ))}
+        </div>
+        <p className="mt-8 text-center"><Link href="/pricing" className="rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors hover:bg-brand-blue hover:text-white">Explore Packages &amp; Investment Options</Link></p>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {PACKAGES.map((pkg) => (
             <article key={pkg.id} id={pkg.id} className="flex flex-col rounded-2xl bg-white p-8 shadow-sm">
@@ -33,7 +42,7 @@ export function PackagesPreview() {
                 {pkg.includes.map((item) => <li key={item}>✓ {item}</li>)}
               </ul>
               <Link href="/contact" className="mt-6 rounded-md bg-brand-orange px-5 py-3 text-center font-medium text-white transition-colors hover:bg-orange-600">
-                Book a free intro call
+                Book a Strategy Call
               </Link>
             </article>
           ))}

@@ -1,12 +1,12 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustedBy } from "@/components/home/TrustedBy";
+import { ProblemAwareness } from "@/components/home/ProblemAwareness";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { WhyUs } from "@/components/home/WhyUs";
 import { OurProcess } from "@/components/home/OurProcess";
 import { Industries } from "@/components/home/Industries";
 import { PackagesPreview } from "@/components/home/PackagesPreview";
 import { InternationalProof } from "@/components/home/InternationalProof";
-import { StatsBanner } from "@/components/home/StatsBanner";
 import { CaseStudiesPreview } from "@/components/home/CaseStudiesPreview";
 import { TeamPreview } from "@/components/home/TeamPreview";
 import { LatestInsights } from "@/components/home/LatestInsights";
@@ -60,25 +60,25 @@ export default async function HomePage() {
     <main>
       <HeroSection />
       <TrustedBy />
+      <ProblemAwareness />
       <ServicesOverview />
-      <InternationalProof />
-      <PackagesPreview />
       <WhyUs />
-      <OurProcess />
       <Industries />
-      <StatsBanner />
       <CaseStudiesPreview caseStudies={caseStudies} />
       <TestimonialsGrid id="testimonials" heading="What Our Clients Say" testimonials={testimonials} />
+      <OurProcess />
+      <InternationalProof />
+      <PackagesPreview />
       <TeamPreview members={teamMembers} />
       <LatestInsights posts={blogPosts} />
       <FAQAccordion id="faq" heading="Frequently Asked Questions" items={HOME_FAQ_ITEMS} />
       <CTABanner
-        heading="Your next client is checking you out right now"
-        subtext="Make sure what they find convinces them. Book a free intro call — we reply within 24 hours on business days with a fixed-scope proposal."
-        primaryLabel="Book a free intro call"
+        heading="Your Next Stage of Growth Deserves the Right Technology Partner."
+        subtext="Whether you have a clearly defined project or a complex business challenge that requires strategic clarity, let’s explore what is possible. Tell us what you are building, what you are trying to solve and where you want your business to go. We’ll help you determine the most appropriate next step. No obligation. An honest conversation about your business, your objectives and the right way forward."
+        primaryLabel="Book Your Strategy Call"
         primaryHref="/contact"
-        secondaryLabel="See packages & pricing"
-        secondaryHref="/pricing"
+        secondaryLabel="Discuss Your Project"
+        secondaryHref="/contact"
         variant="orange"
       />
     </main>

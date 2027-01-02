@@ -26,13 +26,14 @@ export function LatestInsights({ posts }: LatestInsightsProps) {
         >
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl font-semibold text-brand-blue sm:text-3xl">
-              Latest Insights
+              Perspectives for Businesses Building the Future.
             </h2>
-            <Link href="/blog" className="text-brand-blue underline-offset-4 hover:underline">
-              View All Articles &rarr;
+            <Link href="/insights" className="text-brand-blue underline-offset-4 hover:underline">
+              Explore Our Insights &rarr;
             </Link>
           </div>
 
+          <p className="mt-4 text-sm text-brand-muted">Explore practical insights on technology, product development, artificial intelligence, cybersecurity, branding and digital business growth.</p>
           {insightPosts.length === 0 ? (
             <p className="mt-8 text-sm text-brand-muted">
               No articles published yet — check back soon.

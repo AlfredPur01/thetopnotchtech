@@ -15,23 +15,23 @@ interface TrustPill {
 const TRUST_PILLS: TrustPill[] = [
   {
     icon: Target,
-    title: "Results-Driven",
-    description: "Focused on measurable growth and ROI",
+    title: "Business-first thinking",
+    description: "Start with the commercial challenge",
   },
   {
     icon: Sparkles,
-    title: "Tailored Solutions",
-    description: "Customized to your goals, industry & audience",
+    title: "Integrated expertise",
+    description: "Strategy, technology, creativity and growth together",
   },
   {
     icon: Headphones,
-    title: "Reliable Support",
-    description: "We're with you every step of the way",
+    title: "Predictable execution",
+    description: "Defined scope and milestone-based delivery",
   },
   {
     icon: Award,
-    title: "Proven Experience",
-    description: "Helping startups & SMEs scale with confidence",
+    title: "Ownership without dependency",
+    description: "Full ownership of agreed project assets",
   },
 ];
 
@@ -44,19 +44,18 @@ export function ServicesHero() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            Our Offerings
+            Our solutions
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Services Designed for <span className="text-brand-blue">Digital Domination</span>
+            Everything You Need to Build, Transform and <span className="text-brand-blue">Scale Your Business.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">
-            Powerful strategies. Smart technology. Creative identity. Everything your
-            business needs to grow, stand out, and lead online.
+            From ambitious startups launching their first product to established businesses transforming their operations, we bring together software engineering, brand strategy, artificial intelligence and digital growth to turn complex business challenges into lasting competitive advantages.
           </motion.p>
 
           <motion.div
@@ -114,7 +113,7 @@ export function ServicesHero() {
             <div>
               <p className="font-display text-sm font-semibold text-brand-blue">Our Approach</p>
               <p className="mt-1 text-xs text-brand-muted">
-                Strategy first. Technology second. Results always.
+                Technology. Strategy. Execution.
               </p>
             </div>
           </motion.div>

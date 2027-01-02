@@ -23,9 +23,10 @@ export function TeamPreview({ members }: TeamPreviewProps) {
           variants={fadeUp}
           className="text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl"
         >
-          The Team Behind Topnotch Tech
+          The People Behind Your Next Digital Advantage.
         </motion.h2>
 
+        <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-brand-muted">Meet the leadership team bringing together business strategy, technology, operational excellence and creative direction to build meaningful digital solutions.</p>
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -52,7 +53,7 @@ export function TeamPreview({ members }: TeamPreviewProps) {
               <h3 className="mt-4 font-display text-base font-semibold text-brand-blue">
                 {member.name}
               </h3>
-              <p className="text-sm text-brand-muted">{member.role}</p>
+              <p className="text-sm text-brand-muted">{member.role === "CTO" ? "Chief Technology Officer" : member.role === "CCO" ? "Chief Creative Officer" : member.role}</p>
               <div className="mt-3 flex items-center justify-center gap-2">
                 {member.linkedin && (<Link href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"><Linkedin size={16} /></Link>)}
                 {member.instagram && (<Link href={member.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on Instagram`} className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"><Instagram size={16} /></Link>)}
@@ -61,6 +62,7 @@ export function TeamPreview({ members }: TeamPreviewProps) {
             </motion.div>
           ))}
         </motion.div>
+        <p className="mt-12 text-center"><Link href="/about" className="rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors hover:bg-brand-blue hover:text-white">Meet Our Leadership Team</Link></p>
       </div>
     </section>
   );

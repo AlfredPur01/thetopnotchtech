@@ -19,36 +19,11 @@ interface ProcessStep {
 }
 
 const PROCESS_STEPS: ProcessStep[] = [
-  {
-    number: "01",
-    icon: Phone,
-    title: "Discovery Call",
-    description: "We understand your goals, challenges, and needs.",
-  },
-  {
-    number: "02",
-    icon: ClipboardList,
-    title: "Strategy & Planning",
-    description: "We craft a tailored roadmap to achieve your objectives.",
-  },
-  {
-    number: "03",
-    icon: LayoutTemplate,
-    title: "Design & Development",
-    description: "We design and build with precision and care.",
-  },
-  {
-    number: "04",
-    icon: Rocket,
-    title: "Launch & Optimization",
-    description: "We launch and optimize for the best performance.",
-  },
-  {
-    number: "05",
-    icon: LifeBuoy,
-    title: "Growth Support",
-    description: "We provide ongoing support to help you scale.",
-  },
+  { number: "01", icon: Phone, title: "Diagnose", description: "Understand your business, identify underlying challenges and establish what success should look like." },
+  { number: "02", icon: ClipboardList, title: "Architect", description: "Define the strategy, product requirements, technical architecture, delivery scope and success metrics." },
+  { number: "03", icon: LayoutTemplate, title: "Engineer", description: "Bring the solution to life through collaborative design, engineering, testing and milestone-based delivery." },
+  { number: "04", icon: Rocket, title: "Activate", description: "Launch with the systems, documentation, analytics and support required for effective adoption." },
+  { number: "05", icon: LifeBuoy, title: "Optimize", description: "Review performance and identify opportunities for continuous improvement against agreed objectives." },
 ];
 
 export function OurProcess() {
@@ -63,11 +38,12 @@ export function OurProcess() {
           className="text-center"
         >
           <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">
-            Our Proven Process
+            Our methodology
           </p>
           <h2 className="mt-4 font-display text-3xl font-semibold text-brand-blue sm:text-4xl">
-            A Simple Process. Powerful Results.
+            From Business Challenge to Business Advantage.
           </h2>
+          <p className="mx-auto mt-4 max-w-3xl text-sm text-brand-muted">Our Growth Architecture Framework connects insights, strategy and technical execution through five structured stages.</p>
         </motion.div>
 
         <motion.div
@@ -96,6 +72,7 @@ export function OurProcess() {
             </motion.div>
           ))}
         </motion.div>
+        <p className="mt-12 text-center"><a href="/process" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600">Discover Our Approach</a></p>
       </div>
     </section>
   );
