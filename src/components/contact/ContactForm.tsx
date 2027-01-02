@@ -1,267 +1,175 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { motion } from "framer-motion";
-import { Send } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { fadeUp } from "@/styles/animations";
+import Link from "next/link";
 
-interface ContactFormValues {
-  fullName: string;
-  email: string;
-  countryCode: string;
-  phoneNumber: string;
-  services: string[];
-  budget: string;
-  timeline: string;
-  message: string;
-}
-
-const SERVICE_OPTIONS = [
-  "Software Development",
-  "Website Design",
-  "Mobile App Development",
-  "Digital Marketing",
-  "Branding & Identity",
-  "Consulting",
+const GOALS = [
+  "Build a software product or SaaS platform",
+  "Develop or redesign a website",
+  "Launch a mobile application",
+  "Validate and develop an MVP",
+  "Improve product design and user experience",
+  "Develop or reposition a brand",
+  "Improve marketing and customer acquisition",
+  "Introduce AI or automation",
+  "Strengthen cybersecurity",
+  "Improve cloud or technology infrastructure",
+  "Develop data intelligence capabilities",
+  "Extend an existing technology team",
+  "Explore technology consulting",
+  "Something else",
 ];
 
-const BUDGET_OPTIONS = ["Under $2,500", "$2,500 - $5,000", "$5,000 - $10,000", "$10,000 - $20,000", "$20,000+", "Nigeria/Africa — local scope"];
-
-const TIMELINE_OPTIONS = ["ASAP", "1-3 months", "3-6 months", "Flexible"];
-
-const COUNTRY_CODES = [
-  { code: "+234", label: "🇳🇬 +234" },
-  { code: "+1", label: "🇺🇸 +1" },
-  { code: "+44", label: "🇬🇧 +44" },
-  { code: "+233", label: "🇬🇭 +233" },
-  { code: "+254", label: "🇰🇪 +254" },
-  { code: "+27", label: "🇿🇦 +27" },
+const INVESTMENTS = [
+  "Under $2,500",
+  "$2,500–$5,000",
+  "$5,000–$10,000",
+  "$10,000–$20,000",
+  "$20,000–$50,000",
+  "$50,000–$100,000",
+  "$100,000+",
+  "African market — locally scoped engagement",
+  "Investment not yet finalized",
 ];
+
+const TIMELINES = [
+  "As soon as possible",
+  "Within 30 days",
+  "Within 1–3 months",
+  "Within 3–6 months",
+  "Exploring possibilities",
+];
+
+const inputClass = "w-full rounded border p-3";
+const labelClass = "block text-sm font-medium text-brand-blue";
 
 export function ContactForm() {
-  const [submitState, setSubmitState] = useState<"idle" | "success" | "error">("idle");
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
-    defaultValues: { countryCode: "+234", services: [] },
-  });
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  const onSubmit = async (data: ContactFormValues) => {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("sending");
+    const body = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      const response = await fetch("/api/contact", {
+      const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(body),
       });
-
-      if (!response.ok) throw new Error("Request failed");
-
-      setSubmitState("success");
-      reset();
+      setStatus(r.ok ? "success" : "error");
     } catch {
-      setSubmitState("error");
+      setStatus("error");
     }
-  };
+  }
+
+  if (status === "success") {
+    return (
+      <div id="contact-form" className="rounded-2xl border border-gray-100 bg-brand-light p-8">
+        <h2 className="font-display text-2xl font-semibold text-brand-blue">
+          Your Project Enquiry Has Been Received.
+        </h2>
+        <p className="mt-4 leading-relaxed text-brand-muted">
+          Thank you for telling us about your business and what you are looking to accomplish. Our
+          team will review your requirements and contact you with the appropriate next steps. In
+          the meantime, you can explore our work and learn more about our approach to technology
+          and business growth.
+        </p>
+        <Link
+          href="/portfolio"
+          className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+        >
+          Explore Our Work
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <motion.div
-      id="contact-form"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={fadeUp}
-      className="rounded-2xl bg-white p-6 shadow-sm sm:p-8"
-    >
-      <h2 className="font-display text-xl font-semibold text-brand-blue">
-        Tell Us About Your Project
+    <div id="contact-form">
+      <h2 className="font-display text-3xl font-semibold text-brand-blue">
+        Tell Us What You Are Building.
       </h2>
-
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="fullName" className="text-sm font-medium text-brand-blue">
-              Full Name *
-            </label>
-            <input
-              id="fullName"
-              type="text"
-              placeholder="Enter your full name"
-              {...register("fullName", { required: "Full name is required" })}
-              className="mt-2 w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
-            />
-            {errors.fullName && (
-              <p className="mt-1 text-xs text-red-600">{errors.fullName.message}</p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="email" className="text-sm font-medium text-brand-blue">
-              Email Address *
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="Enter your email"
-              {...register("email", {
-                required: "Email is required",
-                pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Enter a valid email" },
-              })}
-              className="mt-2 w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
-            />
-            {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
-          </div>
-        </div>
-
+      <p className="mt-3 text-brand-muted">
+        The more clearly we understand your objectives, the more effectively we can determine how
+        to approach your requirements.
+      </p>
+      <form onSubmit={submit} className="mt-8 grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="phoneNumber" className="text-sm font-medium text-brand-blue">
-            Phone Number *
-          </label>
-          <div className="mt-2 flex gap-2">
-            <select
-              aria-label="Country code"
-              {...register("countryCode")}
-              className="rounded-md border border-gray-300 px-2 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
-            >
-              {COUNTRY_CODES.map(({ code, label }) => (
-                <option key={code} value={code}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <input
-              id="phoneNumber"
-              type="tel"
-              placeholder="Your phone / WhatsApp (with country code)"
-              {...register("phoneNumber", {
-                required: "Phone number is required",
-                minLength: { value: 7, message: "Enter a valid phone number" },
-              })}
-              className="flex-1 rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
-            />
-          </div>
-          {errors.phoneNumber && (
-            <p className="mt-1 text-xs text-red-600">{errors.phoneNumber.message}</p>
-          )}
+          <label htmlFor="fullName" className={labelClass}>Full name</label>
+          <input id="fullName" required name="fullName" placeholder="Enter your name" className={inputClass} />
         </div>
-
         <div>
-          <p className="text-sm font-medium text-brand-blue">
-            What service do you need? (Select all that apply) *
-          </p>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {SERVICE_OPTIONS.map((service) => (
-              <label key={service} className="flex items-center gap-2 text-sm text-brand-muted">
-                <input
-                  type="checkbox"
-                  value={service}
-                  {...register("services", {
-                    validate: (value) => value.length > 0 || "Select at least one service",
-                  })}
-                  className="h-4 w-4 rounded border-gray-300 text-brand-orange focus:ring-brand-orange"
-                />
-                {service}
-              </label>
+          <label htmlFor="email" className={labelClass}>Work email</label>
+          <input id="email" required type="email" name="email" placeholder="Enter your business or preferred email address" className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="company" className={labelClass}>Company or organization</label>
+          <input id="company" name="company" placeholder="Tell us about your business" className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="website" className={labelClass}>Website or product link — optional</label>
+          <input id="website" name="website" placeholder="Share an existing website or product, if available" className={inputClass} />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="goal" className={labelClass}>What are you looking to accomplish?</label>
+          <select id="goal" required name="goal" className={inputClass} defaultValue="">
+            <option value="" disabled>Select an option</option>
+            {GOALS.map((goal) => (
+              <option key={goal}>{goal}</option>
             ))}
-          </div>
-          {errors.services && (
-            <p className="mt-1 text-xs text-red-600">{errors.services.message}</p>
-          )}
+          </select>
         </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="budget" className="text-sm font-medium text-brand-blue">
-              Project Budget *
-            </label>
-            <select
-              id="budget"
-              defaultValue=""
-              {...register("budget", { required: "Select a budget range" })}
-              className="mt-2 w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
-            >
-              <option value="" disabled>
-                Select your budget
-              </option>
-              {BUDGET_OPTIONS.map((budget) => (
-                <option key={budget} value={budget}>
-                  {budget}
-                </option>
-              ))}
-            </select>
-            {errors.budget && <p className="mt-1 text-xs text-red-600">{errors.budget.message}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="timeline" className="text-sm font-medium text-brand-blue">
-              Timeline *
-            </label>
-            <select
-              id="timeline"
-              defaultValue=""
-              {...register("timeline", { required: "Select a timeline" })}
-              className="mt-2 w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
-            >
-              <option value="" disabled>
-                Select timeline
-              </option>
-              {TIMELINE_OPTIONS.map((timeline) => (
-                <option key={timeline} value={timeline}>
-                  {timeline}
-                </option>
-              ))}
-            </select>
-            {errors.timeline && (
-              <p className="mt-1 text-xs text-red-600">{errors.timeline.message}</p>
-            )}
-          </div>
-        </div>
-
         <div>
-          <label htmlFor="message" className="text-sm font-medium text-brand-blue">
-            Tell us about your project *
+          <label htmlFor="investment" className={labelClass}>Estimated project investment</label>
+          <select id="investment" required name="investment" className={inputClass} defaultValue="">
+            <option value="" disabled>Select a range</option>
+            {INVESTMENTS.map((range) => (
+              <option key={range}>{range}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="timeline" className={labelClass}>Preferred timeline</label>
+          <select id="timeline" required name="timeline" className={inputClass} defaultValue="">
+            <option value="" disabled>Select a timeline</option>
+            {TIMELINES.map((timeline) => (
+              <option key={timeline}>{timeline}</option>
+            ))}
+          </select>
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="message" className={labelClass}>
+            Tell us about your challenge or project
           </label>
           <textarea
             id="message"
-            rows={5}
-            placeholder="Describe your project, goals, and any specific requirements..."
-            {...register("message", { required: "Please tell us about your project" })}
-            className="mt-2 w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-brand-blue focus:outline-none"
+            required
+            name="message"
+            rows={6}
+            placeholder="What are you trying to achieve? What difficulties are you currently experiencing? What would a successful outcome look like?"
+            className={inputClass}
           />
-          {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message.message}</p>}
         </div>
-
         <button
-          type="submit"
-          disabled={isSubmitting}
-          className={cn(
-            "flex w-full items-center justify-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600",
-            isSubmitting && "cursor-not-allowed opacity-70"
-          )}
+          disabled={status === "sending"}
+          className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600 disabled:opacity-60 sm:col-span-2"
         >
-          {isSubmitting ? "Sending..." : "Send Inquiry"}
-          <Send size={16} />
+          {status === "sending" ? "Submitting…" : "Request Your Project Assessment"}
         </button>
-
-        {submitState === "success" && (
-          <p className="text-sm font-medium text-green-600">
-            Thanks! Your inquiry has been sent — we&apos;ll be in touch within 24 hours.
-          </p>
-        )}
-        {submitState === "error" && (
-          <p className="text-sm font-medium text-red-600">
-            Something went wrong sending your inquiry. Please try again.
-          </p>
-        )}
-
-        <p className="text-xs text-brand-muted">
-          🔒 Your information is safe with us. We never share your data.
+        <p className="text-xs text-brand-muted sm:col-span-2">
+          Your information will be handled in accordance with our{" "}
+          <Link href="/privacy" className="underline">privacy policy</Link>.
         </p>
+        {status === "error" && (
+          <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:col-span-2">
+            <p className="font-semibold">We Couldn&apos;t Complete Your Request.</p>
+            <p className="mt-1">
+              Please try submitting your information again. If the issue continues, contact our
+              team through the available contact channels, or email info@topnotchtech.com.
+            </p>
+          </div>
+        )}
       </form>
-    </motion.div>
+    </div>
   );
 }

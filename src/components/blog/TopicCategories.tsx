@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Code2, Globe2, Megaphone, PenTool, Search, type LucideIcon } from "lucide-react";
+import { BarChart3, Cloud, Code2, Globe2, Lightbulb, Megaphone, PenTool, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
 import { fadeUp, staggerContainer } from "@/styles/animations";
 
 interface TopicCategory {
@@ -14,34 +14,64 @@ interface TopicCategory {
 
 const TOPIC_CATEGORIES: TopicCategory[] = [
   {
-    icon: Megaphone,
-    title: "Marketing Tips",
-    description: "Proven strategies to attract, engage and convert more customers.",
-    href: "/blog?topic=marketing-tips",
-  },
-  {
     icon: Code2,
-    title: "Software Building",
-    description: "Development guides, tools, and best practices for modern software solutions.",
-    href: "/blog?topic=software-building",
+    title: "Software Engineering",
+    description: "Architecture, development practice and engineering decisions that hold up in production.",
+    href: "/blog#latest-articles",
   },
   {
     icon: PenTool,
-    title: "Branding Guides",
-    description: "Build strong brands that connect, inspire, and drive loyalty.",
-    href: "/blog?topic=branding-guides",
+    title: "Product Development",
+    description: "Validation, roadmaps and building products customers actually need.",
+    href: "/blog#latest-articles",
   },
   {
-    icon: Search,
-    title: "SEO Tips",
-    description: "Improve your search rankings and drive organic traffic that converts.",
-    href: "/blog?topic=seo-tips",
+    icon: Lightbulb,
+    title: "Artificial Intelligence",
+    description: "Practical AI applications, automation and intelligent systems for business.",
+    href: "/blog#latest-articles",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cybersecurity",
+    description: "Protecting digital assets, data and customer trust.",
+    href: "/blog#latest-articles",
   },
   {
     icon: Globe2,
-    title: "Digital Presence",
-    description: "Build and optimize your digital footprint across channels and platforms.",
-    href: "/blog?topic=digital-presence",
+    title: "Digital Transformation",
+    description: "Modernizing operations, systems and business models.",
+    href: "/blog#latest-articles",
+  },
+  {
+    icon: PenTool,
+    title: "Branding & Design",
+    description: "Brand strategy and product design that earn attention and trust.",
+    href: "/blog#latest-articles",
+  },
+  {
+    icon: Megaphone,
+    title: "Marketing & Growth",
+    description: "Customer acquisition and growth systems that compound.",
+    href: "/blog#latest-articles",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Computing",
+    description: "Cloud infrastructure, DevOps and reliable platforms.",
+    href: "/blog#latest-articles",
+  },
+  {
+    icon: BarChart3,
+    title: "Data & Analytics",
+    description: "Turning data into decisions, dashboards and intelligence.",
+    href: "/blog#latest-articles",
+  },
+  {
+    icon: TrendingUp,
+    title: "Business Strategy",
+    description: "Technology investment and strategy for ambitious organizations.",
+    href: "/blog#latest-articles",
   },
 ];
 

@@ -1,56 +1,43 @@
 import { NextResponse } from "next/server";
 import { backendFetch, BackendError } from "@/lib/server/backend-client";
 
-interface ContactRequestBody {
-  fullName: string;
-  email: string;
-  countryCode: string;
-  phoneNumber: string;
-  services: string[];
-  budget: string;
-  timeline: string;
-  message: string;
-}
-
-function isValidBody(body: Partial<ContactRequestBody>): body is ContactRequestBody {
-  return (
-    typeof body.fullName === "string" &&
-    body.fullName.trim().length > 0 &&
-    typeof body.email === "string" &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) &&
-    typeof body.phoneNumber === "string" &&
-    body.phoneNumber.trim().length >= 7 &&
-    Array.isArray(body.services) &&
-    body.services.length > 0 &&
-    typeof body.message === "string" &&
-    body.message.trim().length > 0
-  );
-}
-
 export async function POST(request: Request): Promise<NextResponse> {
-  const body = (await request.json()) as Partial<ContactRequestBody>;
-
-  if (!isValidBody(body)) {
+  const body = await request.json().catch(() => ({}));
+  const goal = body.goal || (Array.isArray(body.services) ? body.services.join(", ") : "");
+  if (
+    !body.fullName?.trim() ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email || "") ||
+    !goal ||
+    !body.message?.trim()
+  ) {
     return NextResponse.json({ error: "Invalid inquiry submission." }, { status: 400 });
   }
-
-  // The backend's contact_submissions table only has name/email/phone/subject/message —
-  // fold the service/budget/timeline picks into the message body.
+  const lines = [
+    body.company ? `Company or organization: ${body.company}` : "",
+    body.website ? `Website or product: ${body.website}` : "",
+    `Goal: ${goal}`,
+    `Estimated project investment: ${body.investment || body.budget || "Not specified"}`,
+    `Preferred timeline: ${body.timeline || "Not specified"}`,
+    "",
+    body.message,
+  ].filter((line) => line !== "");
   try {
     await backendFetch("/contact", {
       method: "POST",
       body: JSON.stringify({
         name: body.fullName,
         email: body.email,
-        phone: `${body.countryCode}${body.phoneNumber}`,
-        subject: `Project inquiry: ${body.services.join(", ")}`.slice(0, 255),
-        message: `Budget: ${body.budget}\nTimeline: ${body.timeline}\n\n${body.message}`,
+        phone: body.phoneNumber ? `${body.countryCode || ""}${body.phoneNumber}` : "",
+        subject: `Project assessment: ${goal}`.slice(0, 255),
+        message: lines.join("\n"),
       }),
     });
   } catch (error) {
     const status = error instanceof BackendError ? error.status : 502;
-    return NextResponse.json({ error: "Failed to send inquiry. Please try again." }, { status });
+    return NextResponse.json(
+      { error: "Failed to send inquiry. Please try again." },
+      { status },
+    );
   }
-
   return NextResponse.json({ success: true });
 }

@@ -15,19 +15,21 @@ export function BlogHero() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            Insights
+            Knowledge That Moves Business Forward
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Latest Digital Strategies <span className="text-brand-blue">&amp; Guides</span>
+            Understand Technology. Make Better Decisions. Build With Confidence.
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">
-            Actionable insights, proven strategies, and expert guides to help your business
-            grow, scale, and stay ahead.
+            Explore practical perspectives, intelligent analysis and actionable guidance on
+            software engineering, artificial intelligence, cybersecurity, product development,
+            branding and digital business growth. Written for founders, executives, technology
+            professionals and businesses navigating an increasingly digital world.
           </motion.p>
 
           <motion.form variants={fadeUp} className="mt-8 flex max-w-md gap-2">
