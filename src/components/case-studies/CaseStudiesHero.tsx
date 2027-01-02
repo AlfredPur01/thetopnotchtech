@@ -57,8 +57,8 @@ export function CaseStudiesHero() {
 
         <motion.div initial="hidden" animate="visible" variants={slideInRight}>
           <Image
-            src="/images/case-studies/case-studies-hero.jpg"
-            alt="Collage of websites and apps Topnotch Tech has built for clients"
+            src="/images/global/ai-operations.svg"
+            alt="Specialists reviewing global technology operations and performance dashboards"
             width={640}
             height={480}
             placeholder="blur"

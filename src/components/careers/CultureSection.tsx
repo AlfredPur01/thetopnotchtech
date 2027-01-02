@@ -38,7 +38,7 @@ export function CultureSection() {
             </motion.p>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={slideInRight} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src="/images/careers/team-culture.jpg" alt="Topnotch Tech team collaborating together in the office" fill placeholder="blur" blurDataURL={BLUR_DATA_URL} className="object-cover" />
+            <Image src="/images/global/product-engineering.svg" alt="Diverse product engineers and designers collaborating in a modern studio" fill placeholder="blur" blurDataURL={BLUR_DATA_URL} className="object-cover" />
           </motion.div>
         </div>
 

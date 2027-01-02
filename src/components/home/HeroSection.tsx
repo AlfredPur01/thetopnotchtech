@@ -86,8 +86,8 @@ export function HeroSection() {
           className="relative"
         >
           <Image
-            src="/images/hero/hero-mockup.jpg"
-            alt="Topnotch Tech device mockups showing web and software products"
+            src="/images/global/global-leadership.svg"
+            alt="International technology leaders collaborating on digital growth strategy"
             width={640}
             height={480}
             placeholder="blur"

@@ -96,8 +96,8 @@ export function ELearningHero() {
             className="group relative block w-full overflow-hidden rounded-2xl"
           >
             <Image
-              src="/images/elearning/elearning-hero-student.jpg"
-              alt="Student learning online with headphones and a laptop"
+              src="/images/global/product-engineering.svg"
+              alt="Technology professionals learning and building digital products together"
               width={640}
               height={480}
               placeholder="blur"

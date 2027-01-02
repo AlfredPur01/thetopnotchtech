@@ -41,8 +41,8 @@ export function AboutHero() {
           className="relative"
         >
           <Image
-            src="/images/about/about-team-photo.jpg"
-            alt="Topnotch Tech team collaborating in the office"
+            src="/images/global/global-leadership.svg"
+            alt="International technology leaders collaborating around a strategy table"
             width={640}
             height={480}
             placeholder="blur"

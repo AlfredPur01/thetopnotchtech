@@ -64,8 +64,8 @@ export function BlogHero() {
           className="relative"
         >
           <Image
-            src="/images/blog/blog-hero.jpg"
-            alt="Laptop showing a digital strategy dashboard on a desk"
+            src="/images/global/ai-operations.svg"
+            alt="Technology specialists reviewing global analytics and network visualisations"
             width={640}
             height={480}
             placeholder="blur"

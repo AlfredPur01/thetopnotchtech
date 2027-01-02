@@ -88,8 +88,8 @@ export function ServicesHero() {
             className="group relative block w-full overflow-hidden rounded-2xl"
           >
             <Image
-              src="/images/services/services-hero-video-thumbnail.jpg"
-              alt="Topnotch Tech team in a strategy meeting"
+              src="/images/global/global-leadership.svg"
+              alt="International technology leaders in a digital strategy meeting"
               width={640}
               height={480}
               placeholder="blur"

@@ -65,8 +65,8 @@ export function ContactHero() {
           className="relative"
         >
           <Image
-            src="/images/hero/contact-team-photo.jpg"
-            alt="Topnotch Tech team discussing a client project"
+            src="/images/global/global-leadership.svg"
+            alt="International business and technology leaders discussing a digital strategy"
             width={640}
             height={480}
             placeholder="blur"
