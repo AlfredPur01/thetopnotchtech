@@ -26,7 +26,7 @@ export const JOBS: JobListing[] = [
     "department": "Software Engineering",
     "about": [
       "We are seeking experienced frontend engineers capable of designing, developing and maintaining sophisticated web applications across modern JavaScript ecosystems.",
-      "We are interested in engineers who understand frontend architecture beyond component development — professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
+      "We are interested in engineers who understand frontend architecture beyond component development: professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
     ],
     "responsibilities": [
       "Architect and develop production-grade web applications.",
@@ -64,7 +64,7 @@ export const JOBS: JobListing[] = [
     "department": "Software Engineering",
     "about": [
       "We are seeking experienced frontend engineers capable of designing, developing and maintaining sophisticated web applications across modern JavaScript ecosystems.",
-      "We are interested in engineers who understand frontend architecture beyond component development — professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
+      "We are interested in engineers who understand frontend architecture beyond component development: professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
     ],
     "responsibilities": [
       "Architect and develop production-grade web applications.",
@@ -102,7 +102,7 @@ export const JOBS: JobListing[] = [
     "department": "Software Engineering",
     "about": [
       "We are seeking experienced frontend engineers capable of designing, developing and maintaining sophisticated web applications across modern JavaScript ecosystems.",
-      "We are interested in engineers who understand frontend architecture beyond component development — professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
+      "We are interested in engineers who understand frontend architecture beyond component development: professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
     ],
     "responsibilities": [
       "Architect and develop production-grade web applications.",
@@ -140,7 +140,7 @@ export const JOBS: JobListing[] = [
     "department": "Software Engineering",
     "about": [
       "We are seeking experienced frontend engineers capable of designing, developing and maintaining sophisticated web applications across modern JavaScript ecosystems.",
-      "We are interested in engineers who understand frontend architecture beyond component development — professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
+      "We are interested in engineers who understand frontend architecture beyond component development: professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
     ],
     "responsibilities": [
       "Architect and develop production-grade web applications.",
@@ -173,12 +173,12 @@ export const JOBS: JobListing[] = [
   },
   {
     "slug": "senior-frontend-engineer-typescript",
-    "title": "Senior Frontend Engineer — TypeScript",
+    "title": "Senior Frontend Engineer (TypeScript)",
     "category": "Frontend Engineering",
     "department": "Software Engineering",
     "about": [
       "We are seeking experienced frontend engineers capable of designing, developing and maintaining sophisticated web applications across modern JavaScript ecosystems.",
-      "We are interested in engineers who understand frontend architecture beyond component development — professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
+      "We are interested in engineers who understand frontend architecture beyond component development: professionals capable of making thoughtful decisions about application performance, scalability, accessibility, maintainability and user experience."
     ],
     "responsibilities": [
       "Architect and develop production-grade web applications.",
@@ -536,7 +536,7 @@ export const JOBS: JobListing[] = [
   },
   {
     "slug": "senior-ios-engineer-swift",
-    "title": "Senior iOS Engineer — Swift",
+    "title": "Senior iOS Engineer (Swift)",
     "category": "Mobile Engineering",
     "department": "Mobile Engineering",
     "about": [
@@ -569,7 +569,7 @@ export const JOBS: JobListing[] = [
   },
   {
     "slug": "senior-android-engineer-kotlin",
-    "title": "Senior Android Engineer — Kotlin",
+    "title": "Senior Android Engineer (Kotlin)",
     "category": "Mobile Engineering",
     "department": "Mobile Engineering",
     "about": [
