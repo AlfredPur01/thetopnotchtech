@@ -1,6 +1,14 @@
 export interface AcquisitionPage { slug: string; headline: string; intro: string; cta: string; problems: string[]; approach: string[] }
 export interface IndustryPage { slug: string; headline: string; intro: string; capabilities: string[] }
-export interface CountryPage { slug: string; name: string; intro: string }
+export interface CountryPage {
+  slug: string;
+  name: string;
+  intro: string;
+  overlap: string;
+  pricing: string;
+  focus: string[];
+  faq: [string, string][];
+}
 
 export const ACQUISITION_PAGES: AcquisitionPage[] = [
   {
@@ -285,46 +293,118 @@ export const COUNTRY_PAGES: CountryPage[] = [
   {
     "slug": "us",
     "name": "United States",
-    "intro": "US founders and businesses get senior-led product engineering with US-East morning overlap, milestone-based delivery and full ownership of agreed assets. Pricing is in USD as published."
+    "intro": "US founders and businesses get senior-led product engineering with US-East morning overlap, milestone-based delivery and full ownership of agreed assets. Pricing is in USD as published.",
+    "overlap": "US Eastern mornings overlap our afternoon; Pacific teams use scheduled demos and async written updates.",
+    "pricing": "Published USD packages apply as listed; milestone payments, no surprise currency conversion.",
+    "focus": ["SaaS and MVP engineering for funded founders", "Dedicated product engineering pods", "Website conversion for service businesses"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "uk",
     "name": "United Kingdom",
-    "intro": "UK businesses get a full working-day overlap from Nigeria (WAT), structured communication and transparent USD pricing, with invoicing currency agreed upfront."
+    "intro": "UK businesses get a full working-day overlap from Nigeria (WAT), structured communication and transparent USD pricing, with invoicing currency agreed upfront.",
+    "overlap": "Nigeria (WAT) is one hour ahead of London in winter and aligned in summer, giving a near-full shared working day.",
+    "pricing": "USD packages published; invoicing currency agreed before engagement starts.",
+    "focus": ["Product engineering for growing SMEs", "Brand and website repositioning", "AI automation for operations teams"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "ca",
     "name": "Canada",
-    "intro": "Canadian teams get structured async updates, scheduled overlap for key meetings, and milestone-based delivery with clear documentation."
+    "intro": "Canadian teams get structured async updates, scheduled overlap for key meetings, and milestone-based delivery with clear documentation.",
+    "overlap": "Eastern Canada overlaps our late afternoon; western provinces rely on structured async updates and booked overlap windows.",
+    "pricing": "USD packages published; invoicing currency agreed upfront.",
+    "focus": ["SaaS product development", "Dedicated engineering capacity", "Digital transformation for established businesses"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "au",
     "name": "Australia",
-    "intro": "Australian businesses get disciplined async delivery: written updates, recorded demos and agreed response windows that respect the time difference."
+    "intro": "Australian businesses get disciplined async delivery: written updates, recorded demos and agreed response windows that respect the time difference.",
+    "overlap": "The time difference is used deliberately: briefs land before our day starts, demos and written updates are waiting when yours does.",
+    "pricing": "USD packages published; milestone schedule agreed around your business hours.",
+    "focus": ["Async-first product engineering", "E-commerce and conversion websites", "Mobile applications"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "nl",
     "name": "Netherlands",
-    "intro": "Netherlands businesses get full working-day overlap, English-language delivery and transparent engagement terms."
+    "intro": "Netherlands businesses get full working-day overlap, English-language delivery and transparent engagement terms.",
+    "overlap": "Amsterdam and Osogbo share the same working day for most of the year, so stand-ups and reviews happen live.",
+    "pricing": "USD packages published; invoicing currency agreed upfront.",
+    "focus": ["Software and platform engineering", "Product design systems", "Cybersecurity and cloud"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "ng",
     "name": "Nigeria",
-    "intro": "Nigerian businesses work with a home-grown team in Osogbo, Osun State, with locally scoped engagements available alongside our international packages."
+    "intro": "Nigerian businesses work with a home-grown team in Osogbo, Osun State, with locally scoped engagements available alongside our international packages.",
+    "overlap": "We are based in Osogbo, Osun State, working in the same time zone and business context as Nigerian clients.",
+    "pricing": "Locally scoped Nigerian engagements are available alongside international USD packages; scope and investment agreed before work begins.",
+    "focus": ["Websites and web applications for Nigerian businesses", "Mobile applications", "Business automation and digital growth"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "gh",
     "name": "Ghana",
-    "intro": "Ghanaian businesses get near-identical time zones, regional market understanding and locally scoped engagement options."
+    "intro": "Ghanaian businesses get near-identical time zones, regional market understanding and locally scoped engagement options.",
+    "overlap": "Accra is one hour behind Osogbo, giving a full shared working day and close regional market understanding.",
+    "pricing": "Locally scoped African engagements available; investment agreed before work begins.",
+    "focus": ["Digital platforms for growing businesses", "E-commerce and payments-ready websites", "Brand strategy and growth"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "za",
     "name": "South Africa",
-    "intro": "South African businesses get strong time-zone overlap and senior engineering capacity, with data-protection considerations addressed in engagement terms."
+    "intro": "South African businesses get strong time-zone overlap and senior engineering capacity, with data-protection considerations addressed in engagement terms.",
+    "overlap": "Johannesburg is one hour ahead of Osogbo, with strong overlap for live collaboration.",
+    "pricing": "USD packages published, with locally scoped African engagements where appropriate; data-protection terms addressed in the engagement agreement.",
+    "focus": ["Enterprise software and modernization", "Data analytics and dashboards", "Cybersecurity"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   },
   {
     "slug": "rw",
     "name": "Rwanda",
-    "intro": "Rwandan businesses and founders get a technology partner aligned with East African growth ambitions and structured remote delivery."
+    "intro": "Rwandan businesses and founders get a technology partner aligned with East African growth ambitions and structured remote delivery.",
+    "overlap": "Kigali is one hour ahead of Osogbo, aligning working days for East African founders and institutions.",
+    "pricing": "Locally scoped African engagements available alongside USD packages.",
+    "focus": ["Startup product engineering", "Digital platforms for institutions", "AI and automation"],
+    "faq": [
+      ["Do you have an office here?", "No. Topnotch Tech Innovations Limited is based in Osogbo, Osun State, Nigeria, and delivers remotely with structured communication. We do not claim a physical office in your country."],
+      ["How do payments work?", "Project engagements use milestone-based payments tied to demonstrated progress; the investment and currency are agreed in writing before work begins."],
+      ["Who owns the work?", "Ownership of agreed project assets, source code and design files is established in the engagement agreement."]
+    ]
   }
 ];

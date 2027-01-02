@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
       "The Architecture of Digital Advantage: software engineering, AI, cybersecurity, product design, branding and digital growth for ambitious businesses.",
   },
   twitter: { card: "summary_large_image" },
+  icons: { icon: "/logo/logo.png", apple: "/logo/logo.png" },
 };
 
 interface RootLayoutProps {
@@ -42,6 +45,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body
         className={`${inter.variable} ${plusJakartaSans.variable} font-sans antialiased`}
       >
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         {children}
       </body>
     </html>

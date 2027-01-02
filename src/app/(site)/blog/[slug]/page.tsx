@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { BlogPostDetail } from "@/components/blog/BlogPostDetail";
 import { getBlogPostBySlug } from "@/lib/blog";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 
 interface BlogPostPageProps {
   params: { slug: string };
@@ -24,5 +26,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  return <BlogPostDetail post={post} />;
+  return (
+    <>
+      <JsonLd data={[blogPostingJsonLd(post), breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Blog",path:"/blog"},{name:post.title,path:`/blog/${post.slug}`}])]} />
+      <BlogPostDetail post={post} />
+    </>
+  );
 }

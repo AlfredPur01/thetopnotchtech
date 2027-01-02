@@ -1,7 +1,7 @@
 import { BlogHero } from "@/components/blog/BlogHero";
 import { TopicCategories } from "@/components/blog/TopicCategories";
 import { FeaturedArticle } from "@/components/blog/FeaturedArticle";
-import { ArticleCard } from "@/components/blog/ArticleCard";
+import { BlogExplorer } from "@/components/blog/BlogExplorer";
 import { BlogSidebar } from "@/components/blog/BlogSidebar";
 import { BlogNewsletterBanner } from "@/components/blog/BlogNewsletterBanner";
 import { getBlogPosts } from "@/lib/blog";
@@ -33,26 +33,7 @@ export default async function BlogPage() {
             <h2 className="font-display text-2xl font-semibold text-brand-blue sm:text-3xl">
               Perspectives Worth Exploring
             </h2>
-            {latestArticles.length === 0 ? (
-              <p className="mt-8 text-sm text-brand-muted">
-                No articles published yet — check back soon.
-              </p>
-            ) : (
-              <div className="mt-8 space-y-6">
-                {latestArticles.map((post) => (
-                  <ArticleCard
-                    key={post.slug}
-                    slug={post.slug}
-                    image={post.image}
-                    category={post.category}
-                    title={post.title}
-                    excerpt={post.excerpt}
-                    date={post.date}
-                    readTime={post.readTime}
-                  />
-                ))}
-              </div>
-            )}
+            <BlogExplorer posts={latestArticles} />
           </div>
 
           <BlogSidebar />

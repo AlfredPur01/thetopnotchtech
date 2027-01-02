@@ -12,7 +12,18 @@ interface BlogPostDetailProps {
   post: BlogPost;
 }
 
+function slugify(text: string) {
+  return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export function BlogPostDetail({ post }: BlogPostDetailProps) {
+  const headings = Array.from(post.content.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)).map((m) => ({
+    id: slugify(m[1]),
+    text: m[1].replace(/<[^>]+>/g, ""),
+  }));
+  const contentWithIds = post.content.replace(/<h2([^>]*)>(.*?)<\/h2>/g, (_m, attrs, inner) =>
+    attrs.includes("id=") ? `<h2${attrs}>${inner}</h2>` : `<h2${attrs} id="${slugify(inner)}" class="scroll-mt-32">${inner}</h2>`,
+  );
   return (
     <article className="bg-white pt-32 pb-16 md:pt-40 md:pb-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -60,11 +71,26 @@ export function BlogPostDetail({ post }: BlogPostDetailProps) {
             {post.excerpt}
           </motion.p>
 
+          {headings.length > 1 && (
+            <nav aria-label="Table of contents" className="mt-8 rounded-2xl bg-brand-light p-6">
+              <h2 className="font-display text-base font-semibold text-brand-blue">In this article</h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">
+                {headings.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`} className="text-brand-blue underline-offset-4 hover:underline">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           {post.content && (
             <motion.div
               variants={fadeUp}
               className="prose prose-slate mt-8 max-w-none text-base leading-relaxed text-brand-muted prose-headings:font-display prose-headings:text-brand-blue prose-a:text-brand-blue"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ __html: contentWithIds }}
             />
           )}
 

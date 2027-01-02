@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight, BarChart3, Bot, CheckCircle2, Cloud, Code2, Compass, Globe,
+  Megaphone, Palette, PenTool, ShieldCheck, Smartphone,
+} from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { SERVICE_PAGES, getServicePage } from "@/data/service-pages";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   const slugs = new Set([
@@ -27,6 +32,22 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: legacy?.desc,
   };
 }
+
+// Per-service visual identity, derived only from the brand tokens
+// (logo blue #0F33A5, bright blue #0070FD, accent orange #C2410C, navy).
+const SERVICE_VISUALS: Record<string, { icon: typeof Code2; hero: string; eyebrow: string; chip: string; motif: string }> = {
+  "software-development": { icon: Code2, hero: "bg-brand-navy text-white", eyebrow: "text-white/70", chip: "bg-white/10 text-white", motif: "Architecture · APIs · Systems" },
+  "web-development": { icon: Globe, hero: "bg-brand-light", eyebrow: "text-brand-orange", chip: "bg-white text-brand-blue", motif: "Messaging · Performance · Conversion" },
+  "mobile-app-development": { icon: Smartphone, hero: "bg-brand-blue text-white", eyebrow: "text-white/70", chip: "bg-white/10 text-white", motif: "iOS · Android · Cross-platform" },
+  "product-design": { icon: PenTool, hero: "bg-white", eyebrow: "text-brand-orange", chip: "bg-brand-light text-brand-blue", motif: "Research · Journeys · Design systems" },
+  branding: { icon: Palette, hero: "bg-brand-light", eyebrow: "text-brand-orange", chip: "bg-white text-brand-blue", motif: "Positioning · Identity · Messaging" },
+  "digital-marketing": { icon: Megaphone, hero: "bg-brand-navy text-white", eyebrow: "text-white/70", chip: "bg-white/10 text-white", motif: "Acquisition · SEO · Analytics" },
+  "ai-automation": { icon: Bot, hero: "bg-brand-blue text-white", eyebrow: "text-white/70", chip: "bg-white/10 text-white", motif: "LLMs · RAG · Intelligent workflows" },
+  cybersecurity: { icon: ShieldCheck, hero: "bg-brand-navy text-white", eyebrow: "text-white/70", chip: "bg-white/10 text-white", motif: "Assess · Protect · Respond" },
+  "data-analytics": { icon: BarChart3, hero: "bg-brand-light", eyebrow: "text-brand-orange", chip: "bg-white text-brand-blue", motif: "Pipelines · Dashboards · Decisions" },
+  "cloud-devops": { icon: Cloud, hero: "bg-brand-blue text-white", eyebrow: "text-white/70", chip: "bg-white/10 text-white", motif: "Infrastructure · CI/CD · Observability" },
+  "technology-consulting": { icon: Compass, hero: "bg-white", eyebrow: "text-brand-orange", chip: "bg-brand-light text-brand-blue", motif: "Strategy · Roadmaps · Transformation" },
+};
 
 const APPROACH = [
   ["Diagnose", "Understand the business problem, constraints and success measures before proposing technology."],
@@ -66,17 +87,26 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
     );
   }
 
+  const visual = SERVICE_VISUALS[page.slug] ?? SERVICE_VISUALS["software-development"];
+  const darkHero = visual.hero.includes("text-white");
   return (
     <main className="bg-white">
-      <section className="bg-brand-light pb-16 pt-32 md:pt-40">
+      <JsonLd data={[serviceJsonLd(page), breadcrumbJsonLd([{name:"Home",path:"/"},{name:"Services",path:"/services"},{name:page.name,path:`/services/${page.slug}`}])]} />
+      <section className={`${visual.hero} pb-16 pt-32 md:pt-40`}>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">
-            {page.name}
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold text-brand-blue sm:text-5xl">
+          <div className="flex items-center gap-3">
+            <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${visual.chip}`}>
+              <visual.icon size={22} aria-hidden />
+            </span>
+            <p className={`text-xs font-medium uppercase tracking-widest ${visual.eyebrow}`}>
+              {page.name}
+            </p>
+          </div>
+          <h1 className={`mt-5 font-display text-4xl font-semibold sm:text-5xl ${darkHero ? "text-white" : "text-brand-blue"}`}>
             {page.headline}
           </h1>
-          <p className="mt-6 max-w-2xl leading-relaxed text-brand-muted">{page.solution}</p>
+          <p className={`mt-3 text-sm font-medium uppercase tracking-widest ${visual.eyebrow}`}>{visual.motif}</p>
+          <p className={`mt-6 max-w-2xl leading-relaxed ${darkHero ? "text-gray-200" : "text-brand-muted"}`}>{page.solution}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="inline-flex items-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">
               Discuss Your Project <ArrowRight size={16} />
@@ -103,9 +133,11 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             Capabilities and deliverables
           </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-            {page.capabilities.map((capability) => (
-              <li key={capability} className="flex gap-3 text-brand-muted">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-brand-orange" />
+            {page.capabilities.map((capability, i) => (
+              <li key={capability} className="flex items-baseline gap-3 rounded-xl bg-brand-light px-4 py-3 text-brand-muted">
+                <span className="font-display text-sm font-semibold text-brand-orange">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span>{capability}</span>
               </li>
             ))}
