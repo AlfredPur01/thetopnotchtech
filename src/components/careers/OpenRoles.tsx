@@ -1,19 +1,87 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { fadeUp, staggerContainer } from "@/styles/animations";
 
-interface OpenRole {
-  title: string;
-  department: string;
-  type: "Full-time" | "Contract" | "Remote";
-  location: string;
-  description: string;
+interface RoleCategory {
+  category: string;
+  roles: string[];
 }
 
-const OPEN_ROLES: OpenRole[] = [];
+/**
+ * Current recruitment categories for the talent bench. These are
+ * talent-pool openings, not immediate vacancies: specialists apply,
+ * interview with Topnotch, and are assigned as matching client
+ * projects come in.
+ */
+const ROLE_CATEGORIES: RoleCategory[] = [
+  {
+    category: "Frontend Engineering",
+    roles: [
+      "Senior React / Next.js Engineer",
+      "Senior Angular Engineer",
+      "Senior Vue.js / Nuxt.js Engineer",
+      "Senior Svelte / SvelteKit Engineer",
+      "Senior Frontend Engineer — TypeScript",
+    ],
+  },
+  {
+    category: "Backend & Platform Engineering",
+    roles: [
+      "Senior Python Backend Engineer",
+      "Senior Node.js Backend Engineer",
+      "Senior PHP / Laravel Engineer",
+      "Senior Java / Spring Boot Engineer",
+      "Senior .NET Backend Engineer",
+      "Senior Go Backend Engineer",
+      "Senior Rust Backend Engineer",
+    ],
+  },
+  {
+    category: "Mobile Engineering",
+    roles: [
+      "Senior React Native Engineer",
+      "Senior Flutter Engineer",
+      "Senior iOS / Android Engineer",
+    ],
+  },
+  {
+    category: "Product & Design",
+    roles: ["Senior Product Designer", "Mid-Level Product Manager"],
+  },
+  {
+    category: "Artificial Intelligence",
+    roles: ["AI Engineer", "Machine Learning Engineer", "AI / MLOps Engineer"],
+  },
+  {
+    category: "Cybersecurity",
+    roles: [
+      "Senior Application Security Engineer",
+      "Senior Cloud Security Engineer",
+      "Senior Security Operations Analyst",
+      "Senior Penetration Tester",
+      "Senior Digital Forensics & Incident Response Specialist",
+      "Senior GRC Specialist",
+    ],
+  },
+  {
+    category: "Data & Analytics",
+    roles: [
+      "Senior Data Analyst",
+      "Senior Data Engineer",
+      "Senior Data Scientist",
+    ],
+  },
+  {
+    category: "Infrastructure & Quality",
+    roles: [
+      "Senior DevOps / Cloud Engineer",
+      "Senior Site Reliability Engineer",
+      "Senior QA Automation Engineer",
+    ],
+  },
+];
 
 const DEPARTMENTS = [
   "Software Engineering",
@@ -27,15 +95,17 @@ const DEPARTMENTS = [
   "Growth & Strategy",
 ];
 
-const TYPE_BADGE_STYLES: Record<OpenRole["type"], string> = {
-  "Full-time": "bg-brand-blue/10 text-brand-blue",
-  Contract: "bg-brand-orange/10 text-brand-orange",
-  Remote: "bg-green-100 text-green-700",
-};
+function applyHref(role: string): string {
+  return `?role=${encodeURIComponent(role)}#apply`;
+}
 
-function mailtoHref(role: string): string {
-  const subject = encodeURIComponent(`Application: ${role}`);
-  return `mailto:careers@topnotchtech.com?subject=${subject}`;
+function selectRole(event: React.MouseEvent<HTMLAnchorElement>, category: string, role: string) {
+  event.preventDefault();
+  window.dispatchEvent(
+    new CustomEvent("topnotch:select-role", { detail: { category, role } }),
+  );
+  window.history.replaceState(null, "", applyHref(role));
+  document.getElementById("apply")?.scrollIntoView({ behavior: "smooth" });
 }
 
 export function OpenRoles() {
@@ -61,44 +131,54 @@ export function OpenRoles() {
               </motion.span>
             ))}
           </div>
-          <motion.div variants={fadeUp} className="mt-10 text-center">
-            <Link href="#apply" className="inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600">
-              View Available Positions
-            </Link>
-            <p className="mx-auto mt-6 max-w-2xl text-sm text-brand-muted">
-              Alongside named openings, we maintain a 500-slot talent bench for project-based roles:
-              brands outside Nigeria who need developers and specialists in Nigeria. Apply once below,
-              interview with us, and when a matching client project comes in we reach out and assign you.
-            </p>
-          </motion.div>
+          <motion.p variants={fadeUp} className="mx-auto mt-10 max-w-2xl text-center text-sm text-brand-muted">
+            These roles build our 500-slot talent bench for project-based work: brands outside
+            Nigeria who need developers and specialists in Nigeria. Apply once below, interview
+            with us, and when a matching client project comes in we reach out and assign you.
+          </motion.p>
         </motion.div>
 
-        {OPEN_ROLES.length === 0 ? (
-          <p className="mt-12 text-center text-sm text-brand-muted">
-            No named open roles right now — join the talent bench below or send us an open application.
-          </p>
-        ) : (
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mt-12 space-y-6">
-            {OPEN_ROLES.map((role) => (
-              <motion.div key={role.title} variants={fadeUp} className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="font-display text-lg font-semibold text-brand-blue">{role.title}</h3>
-                    <span className={`rounded-full px-3 py-1 text-xs font-medium ${TYPE_BADGE_STYLES[role.type]}`}>{role.type}</span>
-                  </div>
-                  <p className="mt-1 text-sm text-brand-muted">
-                    {role.department} &middot;{" "}
-                    <span className="inline-flex items-center gap-1"><MapPin size={14} />{role.location}</span>
-                  </p>
-                  <p className="mt-2 max-w-2xl text-sm text-brand-muted">{role.description}</p>
-                </div>
-                <Link href={mailtoHref(role.title)} className="shrink-0 rounded-md bg-brand-orange px-6 py-3 text-center font-medium text-white transition-colors duration-200 hover:bg-orange-600">
-                  Apply Now
-                </Link>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="mt-16">
+          <motion.p variants={fadeUp} className="text-center text-xs font-medium uppercase tracking-widest text-brand-orange">
+            Open roles directory
+          </motion.p>
+          <motion.h3 variants={fadeUp} className="mt-3 text-center font-display text-2xl font-semibold text-brand-blue sm:text-3xl">
+            Current Recruitment Categories
+          </motion.h3>
+          <motion.p variants={fadeUp} className="mx-auto mt-4 max-w-2xl text-center text-sm text-brand-muted">
+            Proposed openings we are currently recruiting into the talent pool. Choose the role
+            that matches your expertise and apply below.
+          </motion.p>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {ROLE_CATEGORIES.map(({ category, roles }) => (
+              <motion.div
+                key={category}
+                variants={fadeUp}
+                className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8"
+              >
+                <h4 className="font-display text-lg font-semibold text-brand-blue">{category}</h4>
+                <ul className="mt-4 divide-y divide-gray-100">
+                  {roles.map((role) => (
+                    <li key={role}>
+                      <a
+                        href={applyHref(role)}
+                        onClick={(event) => selectRole(event, category, role)}
+                        className="group flex items-center justify-between gap-4 py-3 text-sm font-medium text-brand-blue transition-colors hover:text-brand-orange"
+                      >
+                        <span>{role}</span>
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand-orange">
+                          Apply
+                          <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
-          </motion.div>
-        )}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
