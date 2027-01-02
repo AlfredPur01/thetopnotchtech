@@ -3,10 +3,36 @@ import { backendFetch, BackendError } from "@/lib/server/backend-client";
 
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
-  if (!b.fullName || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email || "") || !b.track || !b.message) {
+  const position = b.position || b.role || b.track || "";
+  const summary = b.summary || b.message || "";
+  if (
+    !b.fullName ||
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email || "") ||
+    !position ||
+    !summary ||
+    (b.consent !== undefined && b.consent !== "yes")
+  ) {
     return NextResponse.json({ error: "Invalid application" }, { status: 400 });
   }
-  const role = typeof b.role === "string" ? b.role.slice(0, 120) : "";
+  const lines = [
+    `Position: ${position}`,
+    b.specialization ? `Primary specialization: ${b.specialization}` : "",
+    b.yearsExperience ? `Years of relevant experience: ${b.yearsExperience}` : "",
+    b.country ? `Country of residence: ${b.country}` : "",
+    b.location ? `Location: ${b.location}` : "",
+    b.linkedin ? `LinkedIn: ${b.linkedin}` : "",
+    b.portfolio ? `GitHub/GitLab/portfolio: ${b.portfolio}` : "",
+    b.cvFileName ? `CV file name (upload storage not connected; request by email): ${b.cvFileName}` : "",
+    b.availability ? `Availability / notice period: ${b.availability}` : "",
+    b.compensation ? `Compensation expectations: ${b.compensation}` : "",
+    "",
+    "Professional experience summary:",
+    summary,
+    b.whyTopnotch ? `\nWhy Topnotch Tech:\n${b.whyTopnotch}` : "",
+    b.challengingProject
+      ? `\nMost technically challenging project:\n${b.challengingProject}`
+      : "",
+  ].filter((line) => line !== "");
   try {
     await backendFetch("/contact", {
       method: "POST",
@@ -14,8 +40,8 @@ export async function POST(req: Request) {
         name: b.fullName,
         email: b.email,
         phone: b.phone || "",
-        subject: `Talent pool: ${role ? `${role} — ` : ""}${b.track} (${b.level || ""})`.slice(0, 255),
-        message: `${role ? `Role: ${role}\n` : ""}Location: ${b.location || ""}\nPortfolio: ${b.portfolio || ""}\n\n${b.message}`,
+        subject: `Talent pool application: ${position}`.slice(0, 255),
+        message: lines.join("\n"),
       }),
     });
   } catch (e) {

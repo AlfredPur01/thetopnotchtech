@@ -1,86 +1,60 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { JOBS } from "@/data/jobs";
 
-export const TRACKS = [
-  "Backend Engineering",
-  "Frontend Engineering",
-  "Web Engineering (Full-stack)",
-  "Mobile Engineering",
-  "AI / Automation Engineering",
-  "Cybersecurity",
-  "Data & Analytics",
-  "Product Design (UI/UX)",
-  "Brand & Graphic Design",
-  "Digital Marketing / SEO",
-  "Content & Video",
-  "Project / Product Management",
-  "QA Engineering",
-  "DevOps / Cloud",
-];
-
-const CATEGORY_TRACKS: Record<string, string> = {
-  "Frontend Engineering": "Frontend Engineering",
-  "Backend & Platform Engineering": "Backend Engineering",
-  "Mobile Engineering": "Mobile Engineering",
-  "Artificial Intelligence": "AI / Automation Engineering",
-  Cybersecurity: "Cybersecurity",
-  "Data & Analytics": "Data & Analytics",
-  "Infrastructure & Quality": "DevOps / Cloud",
-};
-
-function trackForRole(category: string, role: string): string | undefined {
-  if (category === "Product & Design") {
-    return role.includes("Product Manager")
-      ? "Project / Product Management"
-      : "Product Design (UI/UX)";
-  }
-  if (category === "Infrastructure & Quality" && role.includes("QA")) {
-    return "QA Engineering";
-  }
-  return CATEGORY_TRACKS[category];
-}
+const inputClass = "w-full rounded border p-3";
+const labelClass = "block text-sm font-medium text-brand-blue";
 
 export function TalentPoolForm() {
-  const [msg, setMsg] = useState("");
-  const [selectedRole, setSelectedRole] = useState("");
-  const [track, setTrack] = useState(TRACKS[0]);
-  const [level, setLevel] = useState("Junior");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [position, setPosition] = useState("");
+  const [cvName, setCvName] = useState("");
 
   useEffect(() => {
-    function applyRole(category: string, role: string) {
-      if (!role) return;
-      setSelectedRole(role);
-      const mappedTrack = trackForRole(category, role);
-      if (mappedTrack) setTrack(mappedTrack);
-      if (role.startsWith("Senior")) setLevel("Senior");
-      else if (role.startsWith("Mid-Level")) setLevel("Mid-level");
-    }
-
     const roleParam = new URLSearchParams(window.location.search).get("role");
-    if (roleParam) applyRole("", roleParam);
-
-    function onSelectRole(event: Event) {
-      const detail = (event as CustomEvent<{ category: string; role: string }>).detail;
-      if (detail) applyRole(detail.category, detail.role);
-    }
-    window.addEventListener("topnotch:select-role", onSelectRole);
-    return () => window.removeEventListener("topnotch:select-role", onSelectRole);
+    if (roleParam) setPosition(roleParam);
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setStatus("sending");
     const f = new FormData(e.currentTarget);
-    const body = { ...Object.fromEntries(f.entries()), role: selectedRole };
-    const r = await fetch("/api/careers", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    setMsg(
-      r.ok
-        ? "Application received. We review talent-pool applications as roles open and reply to shortlisted candidates."
-        : "Could not submit right now — email careers@topnotchtech.com with your track and portfolio link.",
+    const body = Object.fromEntries(f.entries());
+    delete body.cv;
+    try {
+      const r = await fetch("/api/careers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, position, cvFileName: cvName }),
+      });
+      setStatus(r.ok ? "success" : "error");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
+    return (
+      <section id="apply" className="bg-gray-50 py-20">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <h2 className="font-display text-3xl font-semibold text-brand-blue">
+            Thank You for Your Interest in Topnotch Tech.
+          </h2>
+          <p className="mt-4 text-brand-muted">
+            Your application has been received. Our recruitment team will review your information
+            against the requirements of the position. Candidates progressing to the next stage
+            will receive further communication.
+          </p>
+          <Link
+            href="/careers#open-roles"
+            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+          >
+            Explore Other Opportunities
+          </Link>
+        </div>
+      </section>
     );
   }
 
@@ -96,57 +70,125 @@ export function TalentPoolForm() {
           design and marketing. Apply once, interview with us, and when a matching client project
           comes in we reach out and assign you.
         </p>
-        {selectedRole && (
-          <p className="mt-6 rounded-md border border-brand-orange/30 bg-brand-orange/10 px-4 py-3 text-sm text-brand-blue">
-            Applying for: <strong>{selectedRole}</strong> (talent-pool opening){" "}
-            <button
-              type="button"
-              onClick={() => setSelectedRole("")}
-              className="ml-2 font-medium text-brand-orange underline"
+        <form onSubmit={submit} className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="fullName" className={labelClass}>Full name</label>
+            <input id="fullName" required name="fullName" placeholder="Full name" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="email" className={labelClass}>Email address</label>
+            <input id="email" required type="email" name="email" placeholder="Email address" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="country" className={labelClass}>Country of residence</label>
+            <input id="country" required name="country" placeholder="Country of residence" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="position" className={labelClass}>Position being applied for</label>
+            <select
+              id="position"
+              required
+              value={position}
+              onChange={(e) => setPosition(e.target.value)}
+              className={inputClass}
             >
-              Clear
-            </button>
-          </p>
-        )}
-        <form onSubmit={submit} className="mt-8 grid gap-4">
-          <input required name="fullName" placeholder="Full name" className="rounded border p-3" />
-          <input required type="email" name="email" placeholder="Email" className="rounded border p-3" />
-          <input name="phone" placeholder="Phone / WhatsApp" className="rounded border p-3" />
-          <input name="location" placeholder="Location & timezone" className="rounded border p-3" />
-          <select
-            required
-            name="track"
-            value={track}
-            onChange={(e) => setTrack(e.target.value)}
-            className="rounded border p-3"
+              <option value="">Select a position</option>
+              <option value="Talent Network">Talent Network (no specific role yet)</option>
+              {JOBS.map((job) => (
+                <option key={job.slug} value={job.title}>
+                  {job.title}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="specialization" className={labelClass}>Primary specialization</label>
+            <input id="specialization" required name="specialization" placeholder="e.g. React / Next.js, Laravel, penetration testing" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="yearsExperience" className={labelClass}>
+              Years of relevant professional experience
+            </label>
+            <input id="yearsExperience" required name="yearsExperience" placeholder="e.g. 6" inputMode="numeric" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="linkedin" className={labelClass}>LinkedIn profile</label>
+            <input id="linkedin" name="linkedin" placeholder="LinkedIn profile URL" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="portfolio" className={labelClass}>
+              GitHub, GitLab or professional portfolio
+            </label>
+            <input id="portfolio" name="portfolio" placeholder="GitHub / GitLab / portfolio URL" className={inputClass} />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="cv" className={labelClass}>CV/resume upload</label>
+            <input
+              id="cv"
+              name="cv"
+              type="file"
+              accept=".pdf,.doc,.docx"
+              className={inputClass}
+              onChange={(e) => setCvName(e.target.files?.[0]?.name ?? "")}
+            />
+            <p className="mt-1 text-xs text-brand-muted">
+              File upload storage is not connected yet, so the file itself is not transmitted with
+              this form. Please include your LinkedIn or portfolio link above; our recruitment
+              team will request your CV by email. You can also email it to
+              careers@topnotchtech.com.
+            </p>
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="summary" className={labelClass}>Professional experience summary</label>
+            <textarea id="summary" required name="summary" rows={4} placeholder="Your strongest work, stack/skills and relevant experience" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="availability" className={labelClass}>Availability or notice period</label>
+            <input id="availability" name="availability" placeholder="e.g. Immediately, 2 weeks" className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="compensation" className={labelClass}>Compensation expectations</label>
+            <input id="compensation" name="compensation" placeholder="Your expected range and currency" className={inputClass} />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="whyTopnotch" className={labelClass}>
+              Why are you interested in Topnotch Tech?
+            </label>
+            <textarea id="whyTopnotch" required name="whyTopnotch" rows={3} className={inputClass} />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="challengingProject" className={labelClass}>
+              What is the most technically challenging project you have contributed to?
+            </label>
+            <textarea id="challengingProject" required name="challengingProject" rows={3} className={inputClass} />
+            <p className="mt-1 text-xs text-brand-muted">
+              Relevant work samples are welcome where available. Please do not disclose
+              confidential code, client data or security-sensitive findings.
+            </p>
+          </div>
+          <label className="flex items-start gap-3 text-sm text-brand-muted sm:col-span-2">
+            <input required type="checkbox" name="consent" value="yes" className="mt-1" />
+            <span>
+              I consent to Topnotch Tech processing my application information in accordance with
+              the recruitment privacy policy.
+            </span>
+          </label>
+          <button
+            disabled={status === "sending"}
+            className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600 disabled:opacity-60 sm:col-span-2"
           >
-            {TRACKS.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-          <select
-            name="level"
-            value={level}
-            onChange={(e) => setLevel(e.target.value)}
-            className="rounded border p-3"
-          >
-            <option>Junior</option>
-            <option>Mid-level</option>
-            <option>Senior</option>
-            <option>Lead</option>
-          </select>
-          <input name="portfolio" placeholder="Portfolio / GitHub / LinkedIn URL" className="rounded border p-3" />
-          <textarea
-            required
-            name="message"
-            placeholder="Your strongest work, stack/skills, availability"
-            className="rounded border p-3"
-            rows={5}
-          />
-          <button className="rounded-md bg-brand-orange px-6 py-3 text-white">
-            Submit application
+            {status === "sending" ? "Submitting…" : "Submit application"}
           </button>
-          {msg && <p role="status">{msg}</p>}
+          {status === "error" && (
+            <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:col-span-2">
+              <p className="font-semibold">We Couldn&apos;t Complete Your Request.</p>
+              <p className="mt-1">
+                Please try submitting your information again. If the issue continues, contact our
+                team through the available contact channels, or email your application to
+                careers@topnotchtech.com.
+              </p>
+            </div>
+          )}
         </form>
       </div>
     </section>

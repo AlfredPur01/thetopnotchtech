@@ -1,87 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { fadeUp, staggerContainer } from "@/styles/animations";
 
-interface RoleCategory {
-  category: string;
-  roles: string[];
-}
-
-/**
- * Current recruitment categories for the talent bench. These are
- * talent-pool openings, not immediate vacancies: specialists apply,
- * interview with Topnotch, and are assigned as matching client
- * projects come in.
- */
-const ROLE_CATEGORIES: RoleCategory[] = [
-  {
-    category: "Frontend Engineering",
-    roles: [
-      "Senior React / Next.js Engineer",
-      "Senior Angular Engineer",
-      "Senior Vue.js / Nuxt.js Engineer",
-      "Senior Svelte / SvelteKit Engineer",
-      "Senior Frontend Engineer — TypeScript",
-    ],
-  },
-  {
-    category: "Backend & Platform Engineering",
-    roles: [
-      "Senior Python Backend Engineer",
-      "Senior Node.js Backend Engineer",
-      "Senior PHP / Laravel Engineer",
-      "Senior Java / Spring Boot Engineer",
-      "Senior .NET Backend Engineer",
-      "Senior Go Backend Engineer",
-      "Senior Rust Backend Engineer",
-    ],
-  },
-  {
-    category: "Mobile Engineering",
-    roles: [
-      "Senior React Native Engineer",
-      "Senior Flutter Engineer",
-      "Senior iOS / Android Engineer",
-    ],
-  },
-  {
-    category: "Product & Design",
-    roles: ["Senior Product Designer", "Mid-Level Product Manager"],
-  },
-  {
-    category: "Artificial Intelligence",
-    roles: ["AI Engineer", "Machine Learning Engineer", "AI / MLOps Engineer"],
-  },
-  {
-    category: "Cybersecurity",
-    roles: [
-      "Senior Application Security Engineer",
-      "Senior Cloud Security Engineer",
-      "Senior Security Operations Analyst",
-      "Senior Penetration Tester",
-      "Senior Digital Forensics & Incident Response Specialist",
-      "Senior GRC Specialist",
-    ],
-  },
-  {
-    category: "Data & Analytics",
-    roles: [
-      "Senior Data Analyst",
-      "Senior Data Engineer",
-      "Senior Data Scientist",
-    ],
-  },
-  {
-    category: "Infrastructure & Quality",
-    roles: [
-      "Senior DevOps / Cloud Engineer",
-      "Senior Site Reliability Engineer",
-      "Senior QA Automation Engineer",
-    ],
-  },
-];
+import { JOB_CATEGORIES } from "@/data/jobs";
 
 const DEPARTMENTS = [
   "Software Engineering",
@@ -94,19 +18,6 @@ const DEPARTMENTS = [
   "Quality Engineering",
   "Growth & Strategy",
 ];
-
-function applyHref(role: string): string {
-  return `?role=${encodeURIComponent(role)}#apply`;
-}
-
-function selectRole(event: React.MouseEvent<HTMLAnchorElement>, category: string, role: string) {
-  event.preventDefault();
-  window.dispatchEvent(
-    new CustomEvent("topnotch:select-role", { detail: { category, role } }),
-  );
-  window.history.replaceState(null, "", applyHref(role));
-  document.getElementById("apply")?.scrollIntoView({ behavior: "smooth" });
-}
 
 export function OpenRoles() {
   return (
@@ -151,7 +62,7 @@ export function OpenRoles() {
           </motion.p>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {ROLE_CATEGORIES.map(({ category, roles }) => (
+            {JOB_CATEGORIES.map(({ category, jobs }) => (
               <motion.div
                 key={category}
                 variants={fadeUp}
@@ -159,19 +70,18 @@ export function OpenRoles() {
               >
                 <h4 className="font-display text-lg font-semibold text-brand-blue">{category}</h4>
                 <ul className="mt-4 divide-y divide-gray-100">
-                  {roles.map((role) => (
-                    <li key={role}>
-                      <a
-                        href={applyHref(role)}
-                        onClick={(event) => selectRole(event, category, role)}
+                  {jobs.map((job) => (
+                    <li key={job.slug}>
+                      <Link
+                        href={`/careers/${job.slug}`}
                         className="group flex items-center justify-between gap-4 py-3 text-sm font-medium text-brand-blue transition-colors hover:text-brand-orange"
                       >
-                        <span>{role}</span>
+                        <span>{job.title}</span>
                         <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand-orange">
-                          Apply
+                          View role
                           <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                         </span>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
