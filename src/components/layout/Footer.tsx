@@ -1,49 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
-interface FooterLinkColumn {
-  heading: string;
-  links: { label: string; href: string }[];
-}
-
-const FOOTER_COLUMNS: FooterLinkColumn[] = [
+const FOOTER_COLUMNS = [
+  {
+    heading: "Solutions",
+    links: [
+      { label: "Software Engineering", href: "/services" },
+      { label: "Website Development", href: "/services/website-design-development" },
+      { label: "Mobile Applications", href: "/services" },
+      { label: "Product Design", href: "/services" },
+      { label: "Brand Strategy", href: "/services/brand-sprint" },
+      { label: "Digital Marketing", href: "/services/growth-marketing" },
+      { label: "Artificial Intelligence", href: "/services/ai-automation" },
+      { label: "Cybersecurity", href: "/services" },
+      { label: "Data & Analytics", href: "/services" },
+      { label: "Cloud Engineering", href: "/services" },
+    ],
+  },
   {
     heading: "Company",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Our Team", href: "/about#team" },
+      { label: "Our Leadership", href: "/about#team" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "Case Studies", href: "/case-studies" },
       { label: "Careers", href: "/careers" },
-      { label: "Blog", href: "/blog" },
-    ],
-  },
-  {
-    heading: "Services",
-    links: [
-      { label: "Digital Marketing", href: "/services#digital-marketing" },
-      { label: "Software Development", href: "/services#software-development" },
-      { label: "Branding & Identity", href: "/services#branding-identity" },
-      { label: "AI Automation", href: "/pricing#ai-automation" },
-      { label: "Pricing & Packages", href: "/pricing" },
-      { label: "E-Learning", href: "/e-learning" },
+      { label: "Partnerships", href: "/contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     heading: "Resources",
     links: [
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Insights", href: "/insights" },
-      { label: "Free Tools", href: "/blog" },
-      { label: "FAQ", href: "/contact#faq" },
+      { label: "Technology Insights", href: "/insights" },
+      { label: "Blog", href: "/blog" },
+      { label: "Free Business Tools", href: "/tools" },
+      { label: "Topnotch Tech Academy", href: "/academy" },
+      { label: "Frequently Asked Questions", href: "/faq" },
     ],
   },
-];
-
-const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
-  { label: "Twitter", href: "https://twitter.com", icon: Twitter },
-  { label: "Facebook", href: "https://facebook.com", icon: Facebook },
-  { label: "Instagram", href: "https://instagram.com", icon: Instagram },
 ];
 
 export function Footer() {
@@ -59,21 +54,14 @@ export function Footer() {
               height={40}
               className="h-9 w-auto"
             />
-            <p className="mt-4 max-w-sm text-sm text-gray-300">
-              Senior brand, product and growth team for founders in the US, UK, Canada, Australia, the Netherlands and across Africa. Based in Nigeria (WAT) — full UK/EU overlap.
+            <p className="mt-4 font-display text-lg font-semibold">
+              Engineering Growth. Building What Matters.
             </p>
-            <div className="mt-6 flex items-center gap-4">
-              {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-200 hover:bg-brand-orange hover:border-brand-orange"
-                >
-                  <Icon size={16} />
-                </Link>
-              ))}
-            </div>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-300">
+              We are an integrated technology, product engineering, creative strategy and digital
+              growth company helping ambitious businesses solve complex challenges, create
+              meaningful opportunities and build sustainable digital capabilities.
+            </p>
           </div>
 
           {FOOTER_COLUMNS.map((column) => (
@@ -93,19 +81,23 @@ export function Footer() {
               </ul>
             </div>
           ))}
-
-          <div>
-            <h3 className="text-sm font-semibold text-brand-orange">Contact</h3>
-            <ul className="mt-4 space-y-3 text-sm text-gray-300">
-              <li><a href="mailto:info@topnotchtech.com" className="hover:text-white">info@topnotchtech.com</a></li>
-              <li>Nigeria (WAT, UTC+1)</li>
-              <li>Serving US · UK · CA · AU · NL · Africa</li>
-            </ul>
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-gray-400 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} Topnotch Tech Innovations Ltd. All rights reserved.</p>
+        <div className="mt-12 border-t border-white/10 pt-8">
+          <h3 className="text-sm font-semibold text-brand-orange">Connect with us</h3>
+          <p className="mt-3 text-sm text-gray-300">
+            <a href="mailto:info@topnotchtech.com" className="hover:text-white">
+              info@topnotchtech.com
+            </a>
+          </p>
+          <p className="mt-2 text-sm text-gray-300">Osogbo, Osun State, Nigeria.</p>
+          <p className="mt-1 text-sm text-gray-300">
+            Working with African and international businesses.
+          </p>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-gray-400 sm:flex-row">
+          <p>© 2027 Topnotch Tech Innovations Limited. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-white">
               Privacy Policy
@@ -116,6 +108,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer> 
+    </footer>
   );
 }
