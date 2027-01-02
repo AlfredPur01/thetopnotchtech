@@ -11,6 +11,7 @@ export function TalentPoolForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [position, setPosition] = useState("");
   const [cvName, setCvName] = useState("");
+  const [cvSize, setCvSize] = useState(0);
 
   useEffect(() => {
     const roleParam = new URLSearchParams(window.location.search).get("role");
@@ -27,7 +28,7 @@ export function TalentPoolForm() {
       const r = await fetch("/api/careers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...body, position, cvFileName: cvName }),
+        body: JSON.stringify({ ...body, position, cvFileName: cvName, cvFileSize: cvSize }),
       });
       setStatus(r.ok ? "success" : "error");
     } catch {
@@ -129,13 +130,12 @@ export function TalentPoolForm() {
               type="file"
               accept=".pdf,.doc,.docx"
               className={inputClass}
-              onChange={(e) => setCvName(e.target.files?.[0]?.name ?? "")}
+              onChange={(e) => { setCvName(e.target.files?.[0]?.name ?? ""); setCvSize(e.target.files?.[0]?.size ?? 0); }}
             />
             <p className="mt-1 text-xs text-brand-muted">
               File upload storage is not connected yet, so the file itself is not transmitted with
               this form. Please include your LinkedIn or portfolio link above; our recruitment
-              team will request your CV by email. You can also email it to
-              careers@topnotchtech.com.
+              team will request your CV by email. PDF, DOC or DOCX, up to 5 MB.
             </p>
           </div>
           <div className="sm:col-span-2">

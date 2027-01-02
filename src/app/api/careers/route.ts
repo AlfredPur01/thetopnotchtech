@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { backendFetch, BackendError } from "@/lib/server/backend-client";
+import { deliverFormSubmission, FORM_UNAVAILABLE_ERROR } from "@/lib/server/form-delivery";
 import { rateLimited } from "@/lib/server/rate-limit";
 
 export async function POST(req: Request) {
@@ -8,11 +8,21 @@ export async function POST(req: Request) {
   if (b.company_website) return NextResponse.json({ success: true });
   const position = b.position || b.role || b.track || "";
   const summary = b.summary || b.message || "";
+  // CV file itself is not uploaded until storage is connected; validate the
+  // declared file name/type/size server-side so bad files are rejected early.
+  const cvName = typeof b.cvFileName === "string" ? b.cvFileName : "";
+  const cvSize = typeof b.cvFileSize === "number" ? b.cvFileSize : 0;
+  if (cvName && !/\.(pdf|doc|docx)$/i.test(cvName)) {
+    return NextResponse.json({ error: "CV must be a PDF, DOC or DOCX file." }, { status: 400 });
+  }
+  if (cvSize > 5 * 1024 * 1024) {
+    return NextResponse.json({ error: "CV must be 5 MB or smaller." }, { status: 400 });
+  }
   if (
     !b.fullName ||
     !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email || "") ||
     !position ||
-    !summary ||
+    !summary || summary.length > 10000 ||
     (b.consent !== undefined && b.consent !== "yes")
   ) {
     return NextResponse.json({ error: "Invalid application" }, { status: 400 });
@@ -36,22 +46,16 @@ export async function POST(req: Request) {
       ? `\nMost technically challenging project:\n${b.challengingProject}`
       : "",
   ].filter((line) => line !== "");
-  try {
-    await backendFetch("/contact", {
-      method: "POST",
-      body: JSON.stringify({
-        name: b.fullName,
-        email: b.email,
-        phone: b.phone || "",
-        subject: `Talent pool application: ${position}`.slice(0, 255),
-        message: lines.join("\n"),
-      }),
-    });
-  } catch (e) {
-    return NextResponse.json(
-      { error: "Unavailable" },
-      { status: e instanceof BackendError ? e.status : 502 },
-    );
+  const result = await deliverFormSubmission({
+    kind: "careers",
+    subject: `Talent pool application: ${position}`,
+    name: b.fullName,
+    email: b.email,
+    message: lines.join("\n"),
+    fields: b,
+  });
+  if (!result.delivered) {
+    return NextResponse.json({ error: FORM_UNAVAILABLE_ERROR }, { status: 503 });
   }
   return NextResponse.json({ success: true });
 }

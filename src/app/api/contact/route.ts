@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { backendFetch, BackendError } from "@/lib/server/backend-client";
+import { deliverFormSubmission, FORM_UNAVAILABLE_ERROR } from "@/lib/server/form-delivery";
 import { rateLimited } from "@/lib/server/rate-limit";
 
 export async function POST(request: Request): Promise<NextResponse> {
@@ -11,7 +11,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     !body.fullName?.trim() ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email || "") ||
     !goal ||
-    !body.message?.trim()
+    !body.message?.trim() || body.message.length > 10000 || String(body.fullName).length > 200
   ) {
     return NextResponse.json({ error: "Invalid inquiry submission." }, { status: 400 });
   }
@@ -25,23 +25,16 @@ export async function POST(request: Request): Promise<NextResponse> {
     "",
     body.message,
   ].filter((line) => line !== "");
-  try {
-    await backendFetch("/contact", {
-      method: "POST",
-      body: JSON.stringify({
-        name: body.fullName,
-        email: body.email,
-        phone: body.phoneNumber ? `${body.countryCode || ""}${body.phoneNumber}` : "",
-        subject: `Project assessment: ${goal}`.slice(0, 255),
-        message: lines.join("\n"),
-      }),
-    });
-  } catch (error) {
-    const status = error instanceof BackendError ? error.status : 502;
-    return NextResponse.json(
-      { error: "Failed to send inquiry. Please try again." },
-      { status },
-    );
+  const result = await deliverFormSubmission({
+    kind: "contact",
+    subject: `Project assessment: ${goal}`,
+    name: body.fullName,
+    email: body.email,
+    message: lines.join("\n"),
+    fields: body,
+  });
+  if (!result.delivered) {
+    return NextResponse.json({ error: FORM_UNAVAILABLE_ERROR }, { status: 503 });
   }
   return NextResponse.json({ success: true });
 }
