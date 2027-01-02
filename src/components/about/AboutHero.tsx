@@ -15,26 +15,22 @@ export function AboutHero() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            Our DNA
+            TECHNOLOGY. STRATEGY. EXECUTION.
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            The Story Behind <span className="text-brand-blue">Topnotch Tech</span>
+            We Build the Digital Infrastructure for Your <span className="text-brand-blue">Next Stage of Growth.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 text-base text-brand-muted">
-            We are a digital agency built for ambition. Founded in Nigeria with a global
-            mindset, Topnotch Tech empowers startups and SMEs with smart, scalable solutions
-            that drive growth, create impact, and stand the test of time.
+            From ambitious startups launching their first product to established businesses transforming their operations, we bring together software engineering, brand strategy, artificial intelligence and digital growth to turn complex business challenges into lasting competitive advantages.
           </motion.p>
 
           <motion.p variants={fadeUp} className="mt-4 text-base text-brand-muted">
-            We believe in creativity, innovation, and execution. Whether we&apos;re building a
-            brand, developing a platform, or running a campaign, our mission remains the
-            same: to help your business grow confidently in the digital age.
+            Based in Nigeria and built with a global perspective, Topnotch Tech works with founders and businesses across Africa, North America, Europe and other international markets through one coordinated execution system.
           </motion.p>
         </motion.div>
 
@@ -64,8 +60,7 @@ export function AboutHero() {
             </span>
             <p className="mt-3 font-display text-sm font-semibold">Our Mission</p>
             <p className="mt-1 text-xs text-white/80">
-              To empower startups and SMEs with the digital tools, strategies, and systems
-              they need to grow, scale, and stand out.
+              To solve the underlying business challenges behind technology, brand and growth — not merely their symptoms.
             </p>
           </motion.div>
 
@@ -80,8 +75,7 @@ export function AboutHero() {
               Our Vision
             </p>
             <p className="mt-1 text-xs text-brand-muted">
-              To become a leading digital innovation partner for businesses across Africa
-              and beyond.
+              To be the strategic technology partner behind our clients’ next stage of growth.
             </p>
           </motion.div>
         </motion.div>

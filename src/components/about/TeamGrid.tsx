@@ -22,11 +22,10 @@ export function TeamGrid({ members }: TeamGridProps) {
           variants={fadeUp}
           className="text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl"
         >
-          The Team Behind Topnotch Tech Innovations Ltd
+          The People Behind Your Next Digital Advantage.
         </motion.h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-brand-muted">
-          The leadership team setting direction, building the technology, running delivery
-          and shaping the creative work behind Topnotch Tech.
+          Meet the leadership team bringing together business strategy, technology, operational excellence and creative direction to build meaningful digital solutions.
         </p>
 
         <motion.div
@@ -47,10 +46,10 @@ export function TeamGrid({ members }: TeamGridProps) {
                   <Image
                     src={member.photo}
                     alt={`Photo of ${member.name}`}
-                    width={64}
-                    height={64}
+                    width={160}
+                    height={160}
                     unoptimized
-                    className="h-16 w-16 rounded-full object-cover"
+                    className="h-24 w-24 shrink-0 rounded-full object-cover"
                   />
                 ) : (
                   <span
@@ -64,7 +63,7 @@ export function TeamGrid({ members }: TeamGridProps) {
                   <h3 className="font-display text-base font-semibold text-brand-blue">
                     {member.name}
                   </h3>
-                  <p className="text-sm font-medium text-brand-orange">{member.role}</p>
+                  <p className="text-sm font-medium text-brand-orange">{member.role === "CTO" ? "Chief Technology Officer" : member.role === "CCO" ? "Chief Creative Officer" : member.role}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm text-brand-muted">{member.bio}</p>

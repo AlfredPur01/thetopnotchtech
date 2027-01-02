@@ -24,13 +24,12 @@ export default function PricingPage() {
     <main>
       <section className="bg-white pt-32 pb-4 md:pt-40">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">Pricing &amp; packages</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">Investment overview</p>
           <h1 className="mt-4 font-display text-4xl font-semibold text-brand-blue sm:text-5xl">
-            Senior brand, product &amp; growth — priced in the open
+            The Right Engagement for Your Next Stage.
           </h1>
           <p className="mt-6 text-base text-brand-muted">
-            No “contact us for pricing” games. Pick a starting point, book a free intro call,
-            and get a fixed-scope proposal within 24 hours on business days.
+            Whether you are launching something new, modernizing an existing business or strengthening your internal capabilities, our engagement models provide a structured starting point. Senior-led execution. Transparent project scope. Milestone-based delivery. Full ownership of your assets.
           </p>
         </div>
       </section>
@@ -38,12 +37,12 @@ export default function PricingPage() {
       <InternationalProof />
       <FAQAccordion id="faq" heading="Pricing questions, answered" items={FAQ} />
       <CTABanner
-        heading="Ready when you are"
-        subtext="Tell us what you are building. We reply within 24 hours on business days with next steps and a fixed-scope proposal."
-        primaryLabel="Book a free intro call"
+        heading="Your Next Stage of Growth Deserves the Right Technology Partner."
+        subtext="Tell us what you are building, what you are trying to solve and where you want your business to go. We’ll help you determine the most appropriate next step."
+        primaryLabel="Book Your Strategy Call"
         primaryHref="/contact"
-        secondaryLabel="Explore services"
-        secondaryHref="/services"
+        secondaryLabel="Discuss Your Project"
+        secondaryHref="/contact"
         variant="orange"
       />
     </main>

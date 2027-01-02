@@ -19,12 +19,11 @@ export function PortfolioHero() {
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Work That <span className="text-brand-blue">Speaks for Itself</span>
+            Proven Capability. <span className="text-brand-blue">Purposeful Execution.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 text-base text-brand-muted">
-            Explore a selection of projects where strategy, design, and technology came
-            together to help real businesses grow.
+            Behind every meaningful technology solution is a business challenge worth solving. Explore how our team approaches complex problems across software engineering, product design, branding and digital transformation. Only verified projects and accurately attributed team experience are published here.
           </motion.p>
         </motion.div>
       </div>

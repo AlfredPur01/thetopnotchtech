@@ -17,9 +17,9 @@ export default async function AboutPage() {
       <TeamGrid members={members} />
       <WhyChooseUs />
       <CTABanner
-        heading="Ready to elevate your business?"
-        subtext="Let's turn your ideas into impactful digital solutions."
-        primaryLabel="Let's Build Together"
+        heading="Your Next Stage of Growth Deserves the Right Technology Partner."
+        subtext="Tell us what you are building, what you are trying to solve and where you want your business to go."
+        primaryLabel="Book Your Strategy Call"
         primaryHref="/contact"
         variant="blue"
       />

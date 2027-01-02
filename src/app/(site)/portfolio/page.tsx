@@ -13,9 +13,9 @@ export default async function PortfolioPage() {
       <PortfolioHero />
       <PortfolioGrid projects={projects} />
       <CTABanner
-        heading="Have a project in mind?"
-        subtext="Let's create something exceptional together — from strategy to launch."
-        primaryLabel="Start Your Project"
+        heading="Your Next Stage of Growth Deserves the Right Technology Partner."
+        subtext="Tell us what you are building, what you are trying to solve and where you want your business to go."
+        primaryLabel="Book Your Strategy Call"
         primaryHref="/contact"
         variant="navy"
       />

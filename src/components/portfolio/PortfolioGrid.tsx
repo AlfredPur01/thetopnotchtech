@@ -16,6 +16,7 @@ interface PortfolioGridProps {
 export function PortfolioGrid({ projects }: PortfolioGridProps) {
   const [activeFilter, setActiveFilter] = useState<PortfolioCategory>("All");
 
+  const availableFilters = useMemo(() => PORTFOLIO_FILTERS.filter((filter) => filter === "All" || projects.some((project) => project.category === filter)), [projects]);
   const filteredProjects = useMemo(
     () =>
       activeFilter === "All"
@@ -28,7 +29,7 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
     <section id="portfolio-grid" className="bg-white py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap gap-3">
-          {PORTFOLIO_FILTERS.map((filter) => (
+          {availableFilters.map((filter) => (
             <button
               key={filter}
               type="button"
@@ -84,7 +85,7 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
                     href="/contact"
                     className="mt-4 inline-block text-brand-blue underline-offset-4 hover:underline"
                   >
-                    View Project &rarr;
+                    Discuss a Similar Project &rarr;
                   </Link>
                 </div>
               </motion.div>
@@ -94,7 +95,7 @@ export function PortfolioGrid({ projects }: PortfolioGridProps) {
 
         {filteredProjects.length === 0 && (
           <p className="mt-12 text-center text-sm text-brand-muted">
-            No projects in this category yet — check back soon.
+            No verified projects are published in this category yet. We publish portfolio work only with accurate attribution and permission.
           </p>
         )}
       </div>

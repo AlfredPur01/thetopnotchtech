@@ -13,15 +13,7 @@ interface CaseStudiesListProps {
   caseStudies: CaseStudy[];
 }
 
-const INDUSTRY_FILTERS = [
-  "All",
-  "E-Commerce",
-  "SaaS",
-  "Healthcare",
-  "Education",
-  "Finance",
-  "Real Estate",
-];
+const INDUSTRY_FILTERS = ["All", "Verified client studies", "Illustrative capability studies"];
 
 export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -30,7 +22,11 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
     () =>
       activeFilter === "All"
         ? caseStudies
-        : caseStudies.filter((caseStudy) => caseStudy.industry === activeFilter),
+        : caseStudies.filter((caseStudy) =>
+            activeFilter === "Illustrative capability studies"
+              ? /illustrative/i.test(caseStudy.badge)
+              : !/illustrative/i.test(caseStudy.badge)
+          ),
     [activeFilter, caseStudies]
   );
 
@@ -40,7 +36,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex items-center gap-2 text-sm font-medium text-brand-blue">
             <ListFilter size={16} />
-            Filter by Industry:
+            Filter by proof type:
           </span>
           {INDUSTRY_FILTERS.map((industry) => (
             <button
@@ -62,7 +58,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
 
         {filteredCaseStudies.length === 0 ? (
           <p className="mt-12 text-center text-sm text-brand-muted">
-            No case studies in this industry yet — check back soon.
+            No verified client case studies are published yet. Illustrative capability studies remain available under their own filter.
           </p>
         ) : (
           <motion.div
@@ -96,7 +92,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-medium uppercase tracking-widest text-brand-orange">
-                        Project Overview
+                        {/illustrative/i.test(caseStudy.badge) ? "Illustrative capability study — not a named client claim" : "Verified client case study"}
                       </p>
                       <h3 className="mt-2 font-display text-2xl font-semibold text-brand-blue">
                         {caseStudy.title}
@@ -135,7 +131,7 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wide text-brand-blue">
-                        Key Results
+                        {/illustrative/i.test(caseStudy.badge) ? "Illustrative scope" : "Key Results"}
                       </p>
                       <ul className="mt-2 space-y-1 text-sm">
                         {caseStudy.results.map((result) => (
@@ -150,12 +146,14 @@ export function CaseStudiesList({ caseStudies }: CaseStudiesListProps) {
                     </div>
                   </div>
 
+                  {caseStudy.testimonial.quote && (
                   <blockquote className="mt-6 rounded-xl bg-brand-light p-4 text-sm italic text-brand-muted">
                     &ldquo;{caseStudy.testimonial.quote}&rdquo;
                     <footer className="mt-2 font-medium not-italic text-brand-blue">
                       — {caseStudy.testimonial.name}, {caseStudy.testimonial.role}
                     </footer>
                   </blockquote>
+                  )}
 
                   <Link
                     href={`/case-studies/${caseStudy.slug}`}

@@ -13,28 +13,28 @@ interface WhyChooseUsItem {
 const WHY_CHOOSE_US_ITEMS: WhyChooseUsItem[] = [
   {
     icon: Award,
-    title: "Proven track record",
-    description: "with startups and SMEs",
+    title: "Senior-led execution",
+    description: "from strategy through delivery",
   },
   {
     icon: MessageCircle,
-    title: "Clear communication",
-    description: "& collaboration at every step",
+    title: "Transparent project scope",
+    description: "agreed before execution begins",
   },
   {
     icon: Puzzle,
-    title: "Tailored solutions",
-    description: "for each business challenge",
+    title: "Milestone-based delivery",
+    description: "with regular demonstrations",
   },
   {
     icon: TrendingUp,
-    title: "Design-driven",
-    description: "strategies that generate results",
+    title: "Full ownership",
+    description: "of your agreed assets",
   },
   {
     icon: Headphones,
-    title: "Long-term support",
-    description: "and partnership mentality",
+    title: "Built for what comes next",
+    description: "maintainable and scalable by design",
   },
 ];
 
@@ -49,7 +49,7 @@ export function WhyChooseUs() {
           variants={fadeUp}
           className="text-center font-display text-3xl font-semibold text-brand-blue sm:text-4xl"
         >
-          Why Choose Us?
+          Work With Confidence
         </motion.h2>
 
         <motion.div

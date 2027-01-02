@@ -13,11 +13,11 @@ export default async function CaseStudiesPage() {
       <CaseStudiesHero />
       <CaseStudiesList caseStudies={caseStudies} />
       <CTABanner
-        heading="Ready to be our next success story?"
-        subtext="Let's build something amazing together and drive measurable growth for your business."
-        primaryLabel="Start Your Project Today"
+        heading="Your Next Stage of Growth Deserves the Right Technology Partner."
+        subtext="Whether you have a clearly defined project or a complex business challenge that requires strategic clarity, let’s explore what is possible."
+        primaryLabel="Book Your Strategy Call"
         primaryHref="/contact"
-        secondaryLabel="Schedule a Free Consultation"
+        secondaryLabel="Discuss Your Project"
         secondaryHref="/contact#contact-form"
         variant="blue"
       />

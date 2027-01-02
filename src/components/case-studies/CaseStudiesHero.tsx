@@ -11,10 +11,10 @@ interface HeroStat {
 }
 
 const HERO_STATS: HeroStat[] = [
-  { value: "20+", label: "Projects Delivered" },
-  { value: "10+", label: "Industries Served" },
+  { value: "Verified", label: "Client proof, clearly labelled" },
+  { value: "Illustrative", label: "Capability studies, separated" },
   { value: "24h", label: "Response on business days" },
-  { value: "100%", label: "Results-Focused" },
+  { value: "No invented", label: "Clients, logos or metrics" },
 ];
 
 export function CaseStudiesHero() {
@@ -26,19 +26,18 @@ export function CaseStudiesHero() {
             variants={fadeUp}
             className="text-xs font-medium uppercase tracking-widest text-brand-orange"
           >
-            Our Results
+            Our work
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
             className="mt-4 font-display text-4xl font-semibold text-brand-navy sm:text-5xl"
           >
-            Impactful <span className="text-brand-blue">Case Studies</span>
+            Proven Capability. <span className="text-brand-blue">Purposeful Execution.</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mt-6 max-w-xl text-base text-brand-muted">
-            Real challenges. Smart solutions. Measurable results. Explore how we help
-            businesses grow, scale, and lead in their industries.
+            Behind every meaningful technology solution is a business challenge worth solving. Verified client case studies are separated from anonymized illustrative capability studies, so capability is never presented as named client proof.
           </motion.p>
 
           <motion.dl

@@ -13,23 +13,23 @@ interface CoreValue {
 const CORE_VALUES: CoreValue[] = [
   {
     icon: ShieldCheck,
-    title: "Excellence",
-    description: "We don't just deliver — we overdeliver.",
+    title: "Business-first thinking",
+    description: "Every engagement begins with the commercial challenge.",
   },
   {
     icon: Lightbulb,
-    title: "Innovation",
-    description: "We embrace change and build with the future in mind.",
+    title: "Integrated expertise",
+    description: "Strategists, engineers, designers and growth professionals toward one outcome.",
   },
   {
     icon: Scale,
-    title: "Integrity",
-    description: "Honesty guides every decision.",
+    title: "Predictable execution",
+    description: "Defined scope, milestone delivery and regular demonstrations.",
   },
   {
     icon: Handshake,
-    title: "Partnership",
-    description: "Your success is our success.",
+    title: "Ownership without dependency",
+    description: "Agreed source code, design assets and deliverables belong to you.",
   },
 ];
 
@@ -45,7 +45,7 @@ export function CoreValues() {
           className="text-center"
         >
           <h2 className="font-display text-3xl font-semibold text-brand-blue sm:text-4xl">
-            Core Values That Drive Us
+            One Strategic Partner. No Fragmented Execution.
           </h2>
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-brand-orange" />
         </motion.div>
