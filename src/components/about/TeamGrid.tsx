@@ -3,8 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Github, Globe, Instagram, Linkedin, Twitter } from "lucide-react";
-import { BLUR_DATA_URL } from "@/lib/utils";
+import { Globe, Instagram, Linkedin, Twitter } from "lucide-react";
 import { fadeUp, staggerContainer } from "@/styles/animations";
 import { teamInitials, type TeamMember } from "@/lib/team";
 
@@ -50,8 +49,7 @@ export function TeamGrid({ members }: TeamGridProps) {
                     alt={`Photo of ${member.name}`}
                     width={64}
                     height={64}
-                    placeholder="blur"
-                    blurDataURL={BLUR_DATA_URL}
+                    unoptimized
                     className="h-16 w-16 rounded-full object-cover"
                   />
                 ) : (
@@ -76,9 +74,6 @@ export function TeamGrid({ members }: TeamGridProps) {
                 )}
                 {member.instagram && (
                   <Link href={member.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on Instagram`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Instagram size={14} /></Link>
-                )}
-                {member.github && (
-                  <Link href={member.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on GitHub`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Github size={14} /></Link>
                 )}
                 {member.portfolio && (
                   <Link href={member.portfolio} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} portfolio`} className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy text-white transition-colors duration-200 hover:bg-brand-orange"><Globe size={14} /></Link>

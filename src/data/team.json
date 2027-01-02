@@ -5,18 +5,18 @@
         "instagram": "",
         "linkedin": "",
         "name": "Ejidokun Oluwaseun Moses",
-        "photo": "",
+        "photo": "/images/team/ejidokun-oluwaseun-moses.svg",
         "portfolio": "",
         "role": "Co-Founder & CEO",
         "twitter": ""
     },
     {
         "bio": "Leads operations and delivery systems, turning client goals into structured execution.",
-        "github": "https://github.com/AlfredPur01",
+        "github": "",
         "instagram": "https://www.instagram.com/alfred_ayilara_pur/",
         "linkedin": "https://www.linkedin.com/in/alfred-ayilara-pur-74a242229",
         "name": "Alfred Ayilara Pur",
-        "photo": "",
+        "photo": "/images/team/alfred-ayilara-pur.svg",
         "portfolio": "",
         "role": "Co-Founder & COO",
         "twitter": ""
@@ -27,7 +27,7 @@
         "instagram": "",
         "linkedin": "",
         "name": "Okino Chukwuemeka Patrick",
-        "photo": "",
+        "photo": "/images/team/okino-chukwuemeka-patrick.svg",
         "portfolio": "",
         "role": "CTO",
         "twitter": ""
@@ -38,7 +38,7 @@
         "instagram": "",
         "linkedin": "https://www.linkedin.com/in/bakare-victoria/",
         "name": "Bakare Oluwaseun Victoria",
-        "photo": "",
+        "photo": "/images/team/bakare-oluwaseun-victoria.svg",
         "portfolio": "https://bakareoluwaseunvictoria.figma.site/",
         "role": "CCO",
         "twitter": ""
