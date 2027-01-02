@@ -19,8 +19,9 @@ export function CountryPageView({ page }: { page: CountryPage }) {
             </h2>
             <p className="mt-4 leading-relaxed text-brand-muted">{page.overlap}</p>
             <p className="mt-3 leading-relaxed text-brand-muted">
-              Based in Osogbo, Osun State, Nigeria; we do not claim a physical office in{" "}
-              {page.name}. Collaboration is structured: agreed channels, regular progress
+              Based in Osogbo, Osun State, Nigeria
+              {page.slug === "ng" ? ", serving Nigerian clients from home" : `; we do not claim a physical office in ${page.name}`}.
+              Collaboration is structured: agreed channels, regular progress
               demonstrations, milestone-based payments, confidentiality arrangements on request,
               and ownership of agreed project assets.
             </p>
