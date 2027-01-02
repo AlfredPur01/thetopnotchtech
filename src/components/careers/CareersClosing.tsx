@@ -49,7 +49,7 @@ export function CareersClosing() {
             </p>
             <Link
               href="/careers?role=Talent%20Network#apply"
-              className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+              className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy"
             >
               Join Our Talent Network
             </Link>
@@ -78,7 +78,7 @@ export function CareersClosing() {
           </p>
           <Link
             href="/careers#open-roles"
-            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy"
           >
             Explore Open Positions
           </Link>

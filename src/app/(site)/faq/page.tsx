@@ -92,7 +92,7 @@ export default function FaqPage() {
         </div>
         <Link
           href="/contact"
-          className="mt-10 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+          className="mt-10 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy"
         >
           Discuss Your Project
         </Link>

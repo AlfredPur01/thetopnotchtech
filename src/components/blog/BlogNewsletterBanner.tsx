@@ -72,7 +72,7 @@ export function BlogNewsletterBanner() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="shrink-0 rounded-md bg-brand-orange px-6 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-orange-600 disabled:opacity-60"
+                className="shrink-0 rounded-md bg-brand-orange px-6 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-brand-navy disabled:opacity-60"
               >
                 Subscribe to Our Insights
               </button>

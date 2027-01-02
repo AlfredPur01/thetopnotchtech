@@ -30,26 +30,26 @@ export default function NotFound() {
           variants={fadeUp}
           className="mt-4 font-display text-2xl font-semibold text-brand-navy sm:text-3xl"
         >
-          Page not found
+          You're Exploring Uncharted Territory.
         </motion.h1>
 
         <motion.p variants={fadeUp} className="mt-4 text-sm text-brand-muted">
-          The page you&apos;re looking for doesn&apos;t exist or may have been moved.
-          Let&apos;s get you back on track.
+          The page you are looking for may have moved or may no longer be available.
+          Let&apos;s help you find your way.
         </motion.p>
 
         <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+            className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
           >
-            Go Home
+            Return to Homepage
           </Link>
           <Link
-            href="/contact"
+            href="/services"
             className="rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white"
           >
-            Contact Us
+            Explore Our Solutions
           </Link>
         </motion.div>
       </motion.div>

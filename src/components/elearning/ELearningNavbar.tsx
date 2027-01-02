@@ -81,7 +81,7 @@ export function ELearningNavbar({ studentName }: ELearningNavbarProps) {
           {isLoggedIn ? (
             <Link
               href="/e-learning/dashboard"
-              className="rounded-md bg-brand-orange px-5 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+              className="rounded-md bg-brand-orange px-5 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
             >
               My Dashboard
             </Link>
@@ -95,7 +95,7 @@ export function ELearningNavbar({ studentName }: ELearningNavbarProps) {
               </Link>
               <Link
                 href="/e-learning/signup"
-                className="rounded-md bg-brand-orange px-5 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+                className="rounded-md bg-brand-orange px-5 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
               >
                 Sign Up Free
               </Link>

@@ -76,7 +76,7 @@ export function ContactForm() {
         </p>
         <Link
           href="/portfolio"
-          className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+          className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy"
         >
           Explore Our Work
         </Link>
@@ -152,7 +152,7 @@ export function ContactForm() {
         </div>
         <button
           disabled={status === "sending"}
-          className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600 disabled:opacity-60 sm:col-span-2"
+          className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy disabled:opacity-60 sm:col-span-2"
         >
           {status === "sending" ? "Submitting…" : "Request Your Project Assessment"}
         </button>

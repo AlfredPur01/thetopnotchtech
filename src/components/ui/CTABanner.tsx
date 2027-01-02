@@ -59,7 +59,7 @@ export function CTABanner({
               "rounded-md px-6 py-3 font-medium transition-colors duration-200",
               variant === "orange"
                 ? "bg-white text-brand-orange hover:bg-gray-100"
-                : "bg-brand-orange text-white hover:bg-orange-600"
+                : "bg-brand-orange text-white hover:bg-brand-navy"
             )}
           >
             {primaryLabel}

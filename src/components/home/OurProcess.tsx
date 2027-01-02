@@ -72,7 +72,7 @@ export function OurProcess() {
             </motion.div>
           ))}
         </motion.div>
-        <p className="mt-12 text-center"><a href="/process" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600">Discover Our Approach</a></p>
+        <p className="mt-12 text-center"><a href="/process" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">Discover Our Approach</a></p>
       </div>
     </section>
   );

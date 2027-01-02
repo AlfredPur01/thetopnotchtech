@@ -28,7 +28,7 @@ export default function ComingSoonPage() {
             <motion.div variants={fadeUp} className="mt-8">
               <Link
                 href="/"
-                className="inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+                className="inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
               >
                 Back to Home
               </Link>

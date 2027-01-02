@@ -49,7 +49,7 @@ export function TalentPoolForm() {
           </p>
           <Link
             href="/careers#open-roles"
-            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy"
           >
             Explore Other Opportunities
           </Link>
@@ -175,7 +175,7 @@ export function TalentPoolForm() {
           </label>
           <button
             disabled={status === "sending"}
-            className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600 disabled:opacity-60 sm:col-span-2"
+            className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy disabled:opacity-60 sm:col-span-2"
           >
             {status === "sending" ? "Submitting…" : "Submit application"}
           </button>

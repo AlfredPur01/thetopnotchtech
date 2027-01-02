@@ -59,7 +59,7 @@ export function BlogSidebar() {
           />
           <button
             type="submit"
-            className="w-full rounded-md bg-brand-orange px-6 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+            className="w-full rounded-md bg-brand-orange px-6 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
           >
             Subscribe Now
           </button>

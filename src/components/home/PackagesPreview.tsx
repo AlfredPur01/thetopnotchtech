@@ -41,7 +41,7 @@ Whether you are launching something new, modernizing an existing business or str
               <ul className="mt-4 flex-1 space-y-2 text-sm text-brand-blue">
                 {pkg.includes.map((item) => <li key={item}>✓ {item}</li>)}
               </ul>
-              <Link href="/contact" className="mt-6 rounded-md bg-brand-orange px-5 py-3 text-center font-medium text-white transition-colors hover:bg-orange-600">
+              <Link href="/contact" className="mt-6 rounded-md bg-brand-orange px-5 py-3 text-center font-medium text-white transition-colors hover:bg-brand-navy">
                 Book a Strategy Call
               </Link>
             </article>

@@ -61,7 +61,7 @@ export function ELearningHero() {
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/e-learning/signup"
-              className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+              className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
             >
               Start Learning For Free
             </Link>

@@ -83,7 +83,7 @@ export function EnrollButton({
         type="button"
         onClick={handleClick}
         disabled={isLoading}
-        className="w-full rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600 disabled:opacity-60"
+        className="w-full rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy disabled:opacity-60"
       >
         {isLoading ? "Please wait..." : price === 0 ? "Enrol for Free" : "Buy Now"}
       </button>

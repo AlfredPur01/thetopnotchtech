@@ -44,7 +44,7 @@ export function PaymentCallback() {
             </p>
             <Link
               href="/e-learning/dashboard"
-              className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-orange-600"
+              className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-brand-navy"
             >
               Go to Dashboard
             </Link>

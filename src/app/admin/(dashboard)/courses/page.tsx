@@ -18,7 +18,7 @@ export default async function AdminCoursesListPage() {
         </div>
         <Link
           href="/admin/courses/new"
-          className="flex items-center gap-2 rounded-md bg-brand-orange px-4 py-2.5 text-sm font-medium text-white hover:bg-orange-600"
+          className="flex items-center gap-2 rounded-md bg-brand-orange px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-navy"
         >
           <Plus size={16} /> New Course
         </Link>

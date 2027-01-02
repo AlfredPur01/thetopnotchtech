@@ -27,7 +27,7 @@ export function CareersHero() {
             there is a place for your talent in what we are building.
           </motion.p>
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link href="#open-roles" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600">
+            <Link href="#open-roles" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy">
               Explore Open Positions
             </Link>
             <Link href="#apply" className="rounded-md border border-brand-blue px-6 py-3 font-medium text-brand-blue transition-colors duration-200 hover:bg-brand-blue hover:text-white">

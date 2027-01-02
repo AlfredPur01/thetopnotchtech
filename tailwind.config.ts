@@ -7,8 +7,9 @@ const config: Config = {
       colors: {
         brand: {
           navy: "#0A1628",
-          blue: "#1B3F8B",
-          orange: "#F4622A",
+          blue: "#0F33A5",
+          bright: "#0070FD",
+          orange: "#C2410C",
           light: "#F5F7FA",
           muted: "#6B7280",
         },

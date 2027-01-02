@@ -284,7 +284,7 @@ export function BlogPostForm({ initialPost }: BlogPostFormProps) {
           type="button"
           disabled={isSaving || !post.title || !post.slug}
           onClick={() => handleSubmit("published")}
-          className="rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-brand-navy disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSaving ? "Saving..." : "Publish"}
         </button>

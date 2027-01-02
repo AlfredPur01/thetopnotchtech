@@ -44,7 +44,7 @@ export default async function DashboardPage() {
             </p>
             <Link
               href="/e-learning/courses"
-              className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-orange-600"
+              className="mt-6 inline-block rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-brand-navy"
             >
               Browse Courses
             </Link>

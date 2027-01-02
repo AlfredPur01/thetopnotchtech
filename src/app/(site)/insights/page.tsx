@@ -75,7 +75,7 @@ export default async function InsightsPage() {
               you evaluate opportunities and make more informed technology investments.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/blog" className="rounded-md bg-brand-orange px-5 py-2.5 font-medium text-white transition-colors hover:bg-orange-600">
+              <Link href="/blog" className="rounded-md bg-brand-orange px-5 py-2.5 font-medium text-white transition-colors hover:bg-brand-navy">
                 Explore Our Resources
               </Link>
               <Link href="/tools" className="rounded-md border border-brand-blue px-5 py-2.5 font-medium text-brand-blue transition-colors hover:bg-brand-light">
@@ -122,7 +122,7 @@ export default async function InsightsPage() {
           </p>
           <Link
             href="/contact"
-            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600"
+            className="mt-8 inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy"
           >
             Book a Strategy Consultation
           </Link>

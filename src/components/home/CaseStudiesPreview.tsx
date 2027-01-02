@@ -78,7 +78,7 @@ export function CaseStudiesPreview({ caseStudies }: CaseStudiesPreviewProps) {
           ))}
         </motion.div>
         )}
-        <p className="mt-12 text-center"><Link href="/portfolio" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600">Explore Our Portfolio</Link></p>
+        <p className="mt-12 text-center"><Link href="/portfolio" className="rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">Explore Our Portfolio</Link></p>
       </div>
     </section>
   );

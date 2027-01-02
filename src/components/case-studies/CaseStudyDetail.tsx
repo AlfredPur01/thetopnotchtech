@@ -110,7 +110,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
           <motion.div variants={fadeUp} className="mt-10">
             <Link
               href="/contact"
-              className="inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+              className="inline-block rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
             >
               Start a Project Like This
             </Link>

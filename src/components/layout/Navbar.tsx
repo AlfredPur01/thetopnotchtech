@@ -181,7 +181,7 @@ export function Navbar() {
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <Link
               href="/contact"
-              className="rounded-md bg-brand-orange px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+              className="rounded-md bg-brand-orange px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
             >
               Book a Strategy Call
             </Link>
@@ -259,7 +259,7 @@ export function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-md bg-brand-orange px-6 py-3 text-center font-medium text-white transition-colors duration-200 hover:bg-orange-600"
+                className="block rounded-md bg-brand-orange px-6 py-3 text-center font-medium text-white transition-colors duration-200 hover:bg-brand-navy"
               >
                 Book a Strategy Call
               </Link>

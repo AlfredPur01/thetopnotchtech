@@ -9,3 +9,41 @@ html {
 body {
   color: #0a1628;
 }
+
+:root {
+  --brand-primary: #0f33a5;
+  --brand-secondary: #0a1628;
+  --brand-accent: #c2410c;
+  --brand-supporting: #0070fd;
+  --surface-primary: #ffffff;
+  --surface-secondary: #f5f7fa;
+  --surface-elevated: #ffffff;
+  --text-primary: #0a1628;
+  --text-secondary: #334155;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --button-primary: #c2410c;
+  --button-primary-hover: #0a1628;
+  --focus-ring: #0070fd;
+  --state-success: #15803d;
+  --state-warning: #b45309;
+  --state-error: #b91c1c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

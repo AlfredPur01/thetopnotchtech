@@ -138,7 +138,7 @@ export function TestimonialForm({ initialTestimonial }: TestimonialFormProps) {
           type="button"
           disabled={isSaving || !testimonial.name || !testimonial.quote}
           onClick={handleSubmit}
-          className="rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-md bg-brand-orange px-6 py-3 text-sm font-medium text-white hover:bg-brand-navy disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSaving ? "Saving..." : isEditing ? "Save Changes" : "Create Testimonial"}
         </button>

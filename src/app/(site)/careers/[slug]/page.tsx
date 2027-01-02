@@ -46,7 +46,7 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
               and timelines are confirmed in the engagement terms for each project.
             </p>
           </div>
-          <Link href={applyHref} className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600">
+          <Link href={applyHref} className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">
             {job.cta} <ArrowRight size={16} />
           </Link>
         </div>
@@ -88,7 +88,7 @@ export default function JobDetailPage({ params }: { params: { slug: string } }) 
             code, client data or security-sensitive findings.
           </p>
 
-          <Link href={applyHref} className="mt-10 inline-flex items-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-orange-600">
+          <Link href={applyHref} className="mt-10 inline-flex items-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-medium text-white transition-colors hover:bg-brand-navy">
             {job.cta} <ArrowRight size={16} />
           </Link>
 
