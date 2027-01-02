@@ -24,7 +24,7 @@ export function HowItWorksHero() {
 
           <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-base text-brand-muted">
             Here&apos;s exactly what to expect when you start learning with Topnotch Tech
-            E-Learning — from choosing a course to earning your certificate.
+            E-Learning, from choosing a course to earning your certificate.
           </motion.p>
         </motion.div>
       </div>

@@ -33,7 +33,7 @@ export function PopularCourses({ courses }: PopularCoursesProps) {
 
         {featured.length === 0 ? (
           <p className="mt-10 text-sm text-brand-muted">
-            No courses published yet — check back soon.
+            No courses published yet. Check back soon.
           </p>
         ) : (
           <motion.div

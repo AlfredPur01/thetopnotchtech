@@ -141,7 +141,7 @@ export function YouTubePlayer({ videoId, watchUrl, title }: YouTubePlayerProps) 
   if (hasError) {
     return (
       <div className="flex aspect-video flex-col items-center justify-center gap-3 bg-brand-navy p-8 text-center text-white/80">
-        <p className="text-sm">This video can&apos;t be played here — its owner has disabled embedding.</p>
+        <p className="text-sm">This video can&apos;t be played here because its owner has disabled embedding.</p>
         <a
           href={watchUrl}
           target="_blank"

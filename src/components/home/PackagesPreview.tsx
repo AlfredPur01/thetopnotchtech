@@ -3,7 +3,7 @@ import Link from "next/link";
 export const PACKAGES = [
   { id: "brand-sprint", name: "Brand Architecture Sprint", price: "$2,500–$5,000", time: "2–3 weeks", blurb: "Identity, messaging and guidelines that make you look like the obvious choice.", includes: ["Strategy & positioning", "Logo & visual identity", "Messaging & brand guidelines"] },
   { id: "website", name: "Conversion-Focused Website", price: "$3,500–$9,000", time: "3–6 weeks", blurb: "A fast, credible website built around one job: turning visitors into enquiries.", includes: ["UX, copy structure & design", "Build, CMS & analytics", "Launch support & training"] },
-  { id: "mvp", name: "Product Launch & MVP Engineering", price: "$7,500–$20,000", time: "4–8 weeks", blurb: "A real, usable first product — scoped tightly, demoed weekly, ready for users.", includes: ["Product scope & UI/UX", "Web or mobile build", "Weekly live demos"] },
+  { id: "mvp", name: "Product Launch & MVP Engineering", price: "$7,500–$20,000", time: "4–8 weeks", blurb: "A real, usable first product, scoped tightly, demoed weekly, ready for users.", includes: ["Product scope & UI/UX", "Web or mobile build", "Weekly live demos"] },
   { id: "growth", name: "Strategic Growth Partnership", price: "$1,500–$4,000/mo", time: "Monthly", blurb: "SEO, content, ads and social run as one system, reported against leads and sales.", includes: ["Channel strategy & execution", "Creative & landing pages", "Monthly results report"] },
   { id: "ai-automation", name: "AI & Automation Assessment", price: "Audit from $2,000", time: "Audit first", blurb: "We find the hours AI can genuinely save, then build it. Audit fee credited toward the build.", includes: ["Workflow & opportunity audit", "Builds from $5,000", "Team handover & docs"] },
   { id: "pod", name: "Dedicated Product Engineering Team", price: "$4,000–$8,000/mo", time: "Min. 3 months", blurb: "A senior-equivalent pod inside your roadmap, without hiring or agency overhead.", includes: ["Design + engineering + growth", "Your tools, your standups", "Scale up or down monthly"] },
@@ -48,7 +48,7 @@ Whether you are launching something new, modernizing an existing business or str
           ))}
         </div>
         <p className="mt-8 text-center text-sm text-brand-muted">
-          Based in Nigeria, Ghana, South Africa or Rwanda? <Link href="/contact" className="text-brand-blue underline underline-offset-4">Talk to us</Link> — African engagements are scoped locally.
+          Based in Nigeria, Ghana, South Africa or Rwanda? <Link href="/contact" className="text-brand-blue underline underline-offset-4">Talk to us</Link>. African engagements are scoped locally.
         </p>
       </div>
     </section>

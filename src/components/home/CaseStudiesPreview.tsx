@@ -29,7 +29,7 @@ export function CaseStudiesPreview({ caseStudies }: CaseStudiesPreviewProps) {
         <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-brand-muted">Behind every meaningful technology solution is a business challenge worth solving. Explore how our team approaches complex problems across software engineering, product design, branding and digital transformation.</p>
         {caseStudies.length === 0 ? (
           <p className="mt-12 text-center text-sm text-brand-muted">
-            No success stories published yet — check back soon.
+            No success stories published yet. Check back soon.
           </p>
         ) : (
         <motion.div

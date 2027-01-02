@@ -23,8 +23,7 @@ export function AboutELearningHero() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-base text-brand-muted">
-            Topnotch Tech E-Learning is the training arm of Topnotch Tech Innovations Ltd —
-            built to help people across Africa build real, practical skills they can use
+            Topnotch Tech E-Learning is the training arm of Topnotch Tech Innovations Ltd, built to help people across Africa build real, practical skills they can use
             immediately in their careers and businesses.
           </motion.p>
         </motion.div>

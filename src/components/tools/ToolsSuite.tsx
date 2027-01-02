@@ -64,7 +64,7 @@ function Checklist({
           <div className="h-full bg-brand-orange transition-all" style={{ width: `${score}%` }} />
         </div>
         <p className="mt-2 text-sm text-brand-blue">
-          <strong>{score}%</strong> — {verdict}
+          <strong>{score}%</strong>: {verdict}
         </p>
       </div>
     </div>
@@ -130,7 +130,7 @@ export function ToolsSuite() {
         </div>
         <p className="mt-5 text-sm text-brand-blue" aria-live="polite">
           Estimated monthly revenue now: <strong>{money(currentRevenue)}</strong>. At your target
-          conversion rate: <strong>{money(potentialRevenue)}</strong> — an estimated opportunity
+          conversion rate: <strong>{money(potentialRevenue)}</strong>, an estimated opportunity
           of <strong>{money(Math.max(0, potentialRevenue - currentRevenue))} per month</strong>.
         </p>
         <Link href="/website-conversion-audit" className="mt-4 inline-block font-medium text-brand-orange hover:underline">

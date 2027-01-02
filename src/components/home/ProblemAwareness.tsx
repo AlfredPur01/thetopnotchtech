@@ -8,7 +8,7 @@ export function ProblemAwareness() {
           <p>A website that fails to generate enquiries. Software that creates more problems than it solves. Marketing campaigns that consume budgets without producing meaningful returns. Operational processes that become increasingly inefficient as your business grows.</p>
           <p>These are not isolated digital problems. They are obstacles to business growth.</p>
           <p>Every poorly executed technology investment costs your business time, money, customers and opportunities.</p>
-          <p>At Topnotch Tech Innovations, we bring strategy, technology, creativity and execution together to solve the underlying challenges — not merely their symptoms.</p>
+          <p>At Topnotch Tech Innovations, we bring strategy, technology, creativity and execution together to solve the underlying challenges, not merely their symptoms.</p>
         </div>
       </div>
     </section>

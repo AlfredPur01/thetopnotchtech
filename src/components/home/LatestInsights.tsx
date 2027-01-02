@@ -36,7 +36,7 @@ export function LatestInsights({ posts }: LatestInsightsProps) {
           <p className="mt-4 text-sm text-brand-muted">Explore practical insights on technology, product development, artificial intelligence, cybersecurity, branding and digital business growth.</p>
           {insightPosts.length === 0 ? (
             <p className="mt-8 text-sm text-brand-muted">
-              No articles published yet — check back soon.
+              No articles published yet. Check back soon.
             </p>
           ) : (
             <div className="mt-8 space-y-6">
@@ -101,7 +101,7 @@ export function LatestInsights({ posts }: LatestInsightsProps) {
               <Play size={28} fill="currentColor" />
             </span>
             <p className="absolute bottom-6 left-6 z-10 max-w-xs text-left text-sm font-medium text-white">
-              Watch Our Story — See how we help businesses build, launch, and scale with
+              Watch Our Story: See how we help businesses build, launch, and scale with
               confidence.
             </p>
           </button>

@@ -14,7 +14,7 @@ const PRICING_PILLARS: PricingPillar[] = [
   {
     icon: Tag,
     title: "Pay Per Course",
-    description: "Buy only the courses you need — no bundled subscription required.",
+    description: "Buy only the courses you need, with no bundled subscription required.",
   },
   {
     icon: InfinityIcon,

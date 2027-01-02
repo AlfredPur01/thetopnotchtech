@@ -108,7 +108,7 @@ export function CoursesCatalog({ courses }: CoursesCatalogProps) {
 
         {filteredCourses.length === 0 && (
           <p className="mt-12 text-center text-sm text-brand-muted">
-            No courses match your search — try a different keyword or category.
+            No courses match your search. Try a different keyword or category.
           </p>
         )}
       </div>

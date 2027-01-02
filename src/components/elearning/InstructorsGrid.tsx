@@ -17,7 +17,7 @@ export function InstructorsGrid({ instructors }: InstructorsGridProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {instructors.length === 0 ? (
           <p className="text-center text-sm text-brand-muted">
-            No instructors published yet — check back soon.
+            No instructors published yet. Check back soon.
           </p>
         ) : (
           <motion.div

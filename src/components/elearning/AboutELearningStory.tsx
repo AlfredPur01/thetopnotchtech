@@ -25,13 +25,13 @@ export function AboutELearningStory() {
             </motion.h2>
             <motion.p variants={fadeUp} className="mt-6 text-base text-brand-muted">
               We spent years helping startups and SMEs build digital products and
-              campaigns — and kept running into the same problem: skilled people are hard
+              campaigns, and kept running into the same problem: skilled people are hard
               to find. So we started teaching the skills ourselves, drawing on the same
               practitioners who build real projects for our agency clients.
             </motion.p>
             <motion.p variants={fadeUp} className="mt-4 text-base text-brand-muted">
               Every course on this platform is taught by someone with hands-on industry
-              experience, and every lesson is built around real, practical work — not just
+              experience, and every lesson is built around real, practical work, not just
               theory.
             </motion.p>
           </motion.div>

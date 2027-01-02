@@ -23,7 +23,7 @@ export function InstructorsHero() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-base text-brand-muted">
-            Every course is taught by someone who has done the work — not just studied it.
+            Every course is taught by someone who has done the work, not just studied it.
             Meet the team behind your next skill.
           </motion.p>
         </motion.div>
